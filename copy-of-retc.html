@@ -16,7 +16,8 @@
       <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
     </div>
 
-    <nav class="site-nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="nav-toggle-label">Menu</span></button>
+    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
       <a href="index.html" class="nav-link active">Portfólio 3D</a>
       <a href="detalhamento.html" class="nav-link">Portfólio Detalhamento</a>
       <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>
@@ -33,24 +34,24 @@
     </div>
 
     <div class="project-modules" id="project-modules">
-      <div class="module-img-container" onclick="openLightbox('assets/images/copy-of-retc/img_01.png')">
-        <img src="assets/images/copy-of-retc/img_01.png" alt="Empreendimento.002" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/copy-of-retc/img_02.png')">
-        <img src="assets/images/copy-of-retc/img_02.png" alt="Empreendimento.002" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/copy-of-retc/img_03.png')">
-        <img src="assets/images/copy-of-retc/img_03.png" alt="Empreendimento.002" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/copy-of-retc/img_04.jpg')">
-        <img src="assets/images/copy-of-retc/img_04.jpg" alt="Empreendimento.002" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/copy-of-retc/img_05.jpg')">
-        <img src="assets/images/copy-of-retc/img_05.jpg" alt="Empreendimento.002" class="module-img" loading="lazy" />
-      </div>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/copy-of-retc/img_01.png" alt="Empreendimento.002" class="module-img" loading="eager"  width="9933" height="14043"  fetchpriority="high" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/copy-of-retc/img_02.png" alt="Empreendimento.002" class="module-img" loading="lazy"  width="9933" height="14043" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/copy-of-retc/img_03.png" alt="Empreendimento.002" class="module-img" loading="lazy"  width="9933" height="14043" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/copy-of-retc/img_04.jpg" alt="Empreendimento.002" class="module-img" loading="lazy"  width="4500" height="6000" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/copy-of-retc/img_05.jpg" alt="Empreendimento.002" class="module-img" loading="lazy"  width="6000" height="4000" />
+      </button>
     </div>
 
-    <nav class="project-navigation" id="project-nav">
+    <nav class="project-navigation" id="project-nav" aria-label="Navegação entre projetos">
       <div>
         
       </div>
@@ -64,10 +65,10 @@
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
-    <button class="lightbox-close" aria-label="Fechar">&times;</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="Ampliação" onclick="event.stopPropagation()" />
-  </div>
+  <dialog class="lightbox-modal" id="lightbox-modal" closedby="any" aria-label="Visualização ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </dialog>
 
   <!-- Site Footer -->
   <footer class="site-footer">

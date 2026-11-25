@@ -16,7 +16,8 @@
       <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
     </div>
 
-    <nav class="site-nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="nav-toggle-label">Menu</span></button>
+    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
       <a href="index.html" class="nav-link active">Portfólio 3D</a>
       <a href="detalhamento.html" class="nav-link">Portfólio Detalhamento</a>
       <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>
@@ -36,24 +37,24 @@
       <div class="module-text-container">
         <p>Estudo de recriação de ambiente em 3D a partir de foto. Modelagem e renderização no Blender.</p>
       </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/bathroom001/img_01.png')">
-        <img src="assets/images/bathroom001/img_01.png" alt="Bathroom.001" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/bathroom001/img_02.png')">
-        <img src="assets/images/bathroom001/img_02.png" alt="Bathroom.001" class="module-img" loading="lazy" />
-      </div>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/bathroom001/img_01.png" alt="Bathroom.001" class="module-img" loading="eager"  width="1620" height="3240"  fetchpriority="high" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/bathroom001/img_02.png" alt="Bathroom.001" class="module-img" loading="lazy"  width="1620" height="3240" />
+      </button>
       <div class="module-text-container">
         <p>Foto original de referência.</p>
       </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/bathroom001/img_03.jpg')">
-        <img src="assets/images/bathroom001/img_03.jpg" alt="Bathroom.001" class="module-img" loading="lazy" />
-      </div>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/bathroom001/img_03.jpg" alt="Bathroom.001" class="module-img" loading="lazy"  width="500" height="816" />
+      </button>
       <div class="module-text-container">
         <p>Bathroom.001</p>
       </div>
     </div>
 
-    <nav class="project-navigation" id="project-nav">
+    <nav class="project-navigation" id="project-nav" aria-label="Navegação entre projetos">
       <div>
         <a href="bathroom002.html">← Bathroom.002</a>
       </div>
@@ -67,10 +68,10 @@
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
-    <button class="lightbox-close" aria-label="Fechar">&times;</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="Ampliação" onclick="event.stopPropagation()" />
-  </div>
+  <dialog class="lightbox-modal" id="lightbox-modal" closedby="any" aria-label="Visualização ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </dialog>
 
   <!-- Site Footer -->
   <footer class="site-footer">

@@ -16,7 +16,8 @@
       <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
     </div>
 
-    <nav class="site-nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="nav-toggle-label">Menu</span></button>
+    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
       <a href="index.html" class="nav-link active">Portfólio 3D</a>
       <a href="detalhamento.html" class="nav-link">Portfólio Detalhamento</a>
       <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>
@@ -33,12 +34,12 @@
     </div>
 
     <div class="project-modules" id="project-modules">
-      <div class="module-img-container" onclick="openLightbox('assets/images/livingdetail001/img_01.png')">
-        <img src="assets/images/livingdetail001/img_01.png" alt="Living.Detail.001" class="module-img" loading="lazy" />
-      </div>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/livingdetail001/img_01.png" alt="Living.Detail.001" class="module-img" loading="eager"  width="1620" height="1620"  fetchpriority="high" />
+      </button>
     </div>
 
-    <nav class="project-navigation" id="project-nav">
+    <nav class="project-navigation" id="project-nav" aria-label="Navegação entre projetos">
       <div>
         <a href="house001.html">← House.001</a>
       </div>
@@ -52,10 +53,10 @@
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
-    <button class="lightbox-close" aria-label="Fechar">&times;</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="Ampliação" onclick="event.stopPropagation()" />
-  </div>
+  <dialog class="lightbox-modal" id="lightbox-modal" closedby="any" aria-label="Visualização ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </dialog>
 
   <!-- Site Footer -->
   <footer class="site-footer">

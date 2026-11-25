@@ -4,151 +4,204 @@
 
 let projectsData = [];
 
-// Fetch data
+function textWithBreaks(parent, value) {
+  String(value ?? '').split('\n').forEach((line, index) => {
+    if (index) parent.append(document.createElement('br'));
+    parent.append(document.createTextNode(line));
+  });
+}
+
+function projectLink(project, prefix = '', suffix = '') {
+  const link = document.createElement('a');
+  link.href = `project.html?id=${encodeURIComponent(project.slug)}`;
+  link.textContent = `${prefix}${project.title}${suffix}`;
+  return link;
+}
+
 async function loadProjectsData() {
-  if (projectsData.length > 0) return projectsData;
+  if (projectsData.length) return projectsData;
   try {
-    const res = await fetch('data/projects.json');
-    if (!res.ok) throw new Error('Falha ao carregar dados dos projetos');
-    projectsData = await res.json();
+    const response = await fetch('data/projects.json');
+    if (!response.ok) throw new Error('Falha ao carregar dados dos projetos');
+    projectsData = await response.json();
     return projectsData;
-  } catch (err) {
-    console.error('Erro ao carregar projetos:', err);
+  } catch (error) {
+    console.error('Erro ao carregar projetos:', error);
     return [];
   }
 }
 
-// Render grid on index.html and detalhamento.html
 async function renderGrid(category = 'work', containerId = 'projects-grid') {
   const container = document.getElementById(containerId);
   if (!container) return;
+  const projects = (await loadProjectsData()).filter(project => project.category === category);
+  const cards = projects.map((project, index) => {
+    const card = document.createElement('a');
+    card.href = `${encodeURIComponent(project.slug)}.html`;
+    card.className = 'project-card';
+    card.dataset.slug = project.slug;
 
-  const data = await loadProjectsData();
-  const filtered = data.filter(p => p.category === category);
+    const thumbWrap = document.createElement('div');
+    thumbWrap.className = 'project-thumb-wrap';
+    const img = document.createElement('img');
+    img.src = project.local_cover || project.cover_img;
+    img.alt = project.title;
+    img.className = 'project-thumb';
+    img.loading = index === 0 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    if (index === 0) img.fetchPriority = 'high';
+    if (project.cover_width && project.cover_height) {
+      img.width = project.cover_width;
+      img.height = project.cover_height;
+    }
+    if (project.cover_img && project.cover_img !== img.src) {
+      img.addEventListener('error', () => { img.src = project.cover_img; }, { once: true });
+    }
+    thumbWrap.append(img);
 
-  container.innerHTML = filtered.map(p => `
-    <a href="${p.slug}.html" class="project-card" data-slug="${p.slug}">
-      <div class="project-thumb-wrap">
-        <img src="${p.local_cover || p.cover_img}" 
-             alt="${p.title}" 
-             class="project-thumb" 
-             loading="lazy" 
-             onerror="this.src='${p.cover_img}'" />
-      </div>
-      <div class="project-info">
-        <span class="project-name">${p.title}</span>
-        <span class="project-year">${p.date || ''}</span>
-      </div>
-    </a>
-  `).join('');
+    const info = document.createElement('div');
+    info.className = 'project-info';
+    const name = document.createElement('span');
+    name.className = 'project-name';
+    name.textContent = project.title;
+    const year = document.createElement('span');
+    year.className = 'project-year';
+    year.textContent = project.date || '';
+    info.append(name, year);
+    card.append(thumbWrap, info);
+    return card;
+  });
+  container.replaceChildren(...cards);
 }
 
-// Render Project Detail View
 async function renderProjectDetail() {
-  const params = new URLSearchParams(window.location.search);
-  const slug = params.get('id');
+  const slug = new URLSearchParams(window.location.search).get('id');
   if (!slug) {
     window.location.href = 'index.html';
     return;
   }
 
   const data = await loadProjectsData();
-  const projectIdx = data.findIndex(p => p.slug === slug);
-  if (projectIdx === -1) {
-    document.getElementById('project-content').innerHTML = `
-      <div style="text-align: center; padding: 60px;">
-        <h2>Projeto não encontrado</h2>
-        <p><a href="index.html" class="back-link">← Voltar ao início</a></p>
-      </div>
-    `;
+  const projectIndex = data.findIndex(project => project.slug === slug);
+  if (projectIndex < 0) {
+    const message = document.createElement('section');
+    message.className = 'project-not-found';
+    const heading = document.createElement('h1');
+    heading.textContent = 'Projeto não encontrado';
+    const paragraph = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = 'index.html';
+    link.className = 'back-link';
+    link.textContent = '← Voltar ao início';
+    paragraph.append(link);
+    message.append(heading, paragraph);
+    document.getElementById('project-content')?.replaceChildren(message);
     return;
   }
 
-  const project = data[projectIdx];
-  const prevProject = projectIdx > 0 ? data[projectIdx - 1] : null;
-  const nextProject = projectIdx < data.length - 1 ? data[projectIdx + 1] : null;
-
-  // Set page title
+  const project = data[projectIndex];
+  const previous = projectIndex > 0 ? data[projectIndex - 1] : null;
+  const next = projectIndex < data.length - 1 ? data[projectIndex + 1] : null;
   document.title = `${project.title} - Vinicius Domingues`;
-
-  // Title & Header
   document.getElementById('project-title').textContent = project.title;
-  const metaEl = document.getElementById('project-meta');
-  if (metaEl) {
+
+  const meta = document.getElementById('project-meta');
+  if (meta) {
     const categoryName = project.category === 'detalhamento' ? 'Portfólio Detalhamento' : 'Portfólio 3D';
-    metaEl.textContent = `${project.date ? project.date + ' • ' : ''}${categoryName}`;
+    meta.textContent = `${project.date ? `${project.date} • ` : ''}${categoryName}`;
   }
 
-  // Modules (Images & Texts)
   const modulesContainer = document.getElementById('project-modules');
   if (modulesContainer) {
-    modulesContainer.innerHTML = (project.modules || []).map(m => {
-      if (m.type === 'text') {
-        return `
-          <div class="module-text-container">
-            <p>${m.content.replace(/\n/g, '<br>')}</p>
-          </div>
-        `;
-      } else if (m.type === 'image') {
-        const imgSrc = m.local_src || m.src;
-        return `
-          <div class="module-img-container" onclick="openLightbox('${imgSrc}')">
-            <img src="${imgSrc}" alt="${project.title}" class="module-img" loading="lazy" onerror="this.src='${m.src}'" />
-          </div>
-        `;
+    let firstImage = true;
+    const nodes = (project.modules || []).map(module => {
+      if (module.type === 'text') {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'module-text-container';
+        const paragraph = document.createElement('p');
+        textWithBreaks(paragraph, module.content);
+        wrapper.append(paragraph);
+        return wrapper;
       }
-      return '';
-    }).join('');
+      if (module.type !== 'image') return null;
+
+      const wrapper = document.createElement('button');
+      wrapper.className = 'module-img-container';
+      wrapper.type = 'button';
+      const img = document.createElement('img');
+      img.src = module.local_src || module.src;
+      img.alt = module.alt || project.title;
+      img.className = 'module-img';
+      img.loading = firstImage ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      if (firstImage) img.fetchPriority = 'high';
+      if (module.width && module.height) {
+        img.width = module.width;
+        img.height = module.height;
+      }
+      if (module.src && module.src !== img.src) {
+        img.addEventListener('error', () => { img.src = module.src; }, { once: true });
+      }
+      wrapper.append(img);
+      firstImage = false;
+      return wrapper;
+    }).filter(Boolean);
+    modulesContainer.replaceChildren(...nodes);
   }
 
-  // Navigation Links
-  const navContainer = document.getElementById('project-nav');
-  if (navContainer) {
-    const backUrl = project.category === 'detalhamento' ? 'detalhamento.html' : 'index.html';
-    const backLabel = project.category === 'detalhamento' ? 'Portfólio Detalhamento' : 'Portfólio';
-
-    navContainer.innerHTML = `
-      <div>
-        ${prevProject ? `<a href="project.html?id=${prevProject.slug}">← ${prevProject.title}</a>` : ''}
-      </div>
-      <div>
-        <a href="${backUrl}" class="back-link">Voltar para ${backLabel}</a>
-      </div>
-      <div>
-        ${nextProject ? `<a href="project.html?id=${nextProject.slug}">${nextProject.title} →</a>` : ''}
-      </div>
-    `;
+  const nav = document.getElementById('project-nav');
+  if (nav) {
+    const previousContainer = document.createElement('div');
+    const backContainer = document.createElement('div');
+    const nextContainer = document.createElement('div');
+    if (previous) previousContainer.append(projectLink(previous, '← '));
+    const back = document.createElement('a');
+    back.href = project.category === 'detalhamento' ? 'detalhamento.html' : 'index.html';
+    back.className = 'back-link';
+    back.textContent = `Voltar para ${project.category === 'detalhamento' ? 'Portfólio Detalhamento' : 'Portfólio'}`;
+    backContainer.append(back);
+    if (next) nextContainer.append(projectLink(next, '', ' →'));
+    nav.replaceChildren(previousContainer, backContainer, nextContainer);
   }
 }
 
-// Lightbox
-function openLightbox(src) {
-  const modal = document.getElementById('lightbox-modal');
-  const img = document.getElementById('lightbox-img');
-  if (modal && img) {
-    img.src = src;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
+function openLightbox(src, alt = 'Ampliação do projeto') {
+  const dialog = document.getElementById('lightbox-modal');
+  const image = document.getElementById('lightbox-img');
+  if (!(dialog instanceof HTMLDialogElement) || !image) return;
+  image.src = src;
+  image.alt = alt;
+  dialog.showModal();
 }
 
 function closeLightbox() {
-  const modal = document.getElementById('lightbox-modal');
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
+  const dialog = document.getElementById('lightbox-modal');
+  if (dialog instanceof HTMLDialogElement && dialog.open) dialog.close();
 }
 
-// Close lightbox on Escape key
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeLightbox();
-});
+const lightbox = document.getElementById('lightbox-modal');
+if (lightbox instanceof HTMLDialogElement && !('closedBy' in HTMLDialogElement.prototype)) {
+  lightbox.addEventListener('click', event => {
+    if (event.target !== lightbox) return;
+    const rect = lightbox.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right
+      && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside) lightbox.close();
+  });
+}
 
-// Mobile menu toggle
 function toggleMobileMenu() {
   const nav = document.querySelector('.site-nav');
-  if (nav) {
-    nav.classList.toggle('open');
-  }
+  const button = document.querySelector('.nav-toggle');
+  if (!nav || !button) return;
+  const expanded = nav.classList.toggle('open');
+  button.setAttribute('aria-expanded', String(expanded));
 }
+
+document.addEventListener('click', event => {
+  if (event.target.closest('.nav-toggle')) toggleMobileMenu();
+  if (event.target.closest('.lightbox-close')) closeLightbox();
+  const imageButton = event.target.closest('.module-img-container');
+  const image = imageButton?.querySelector('img');
+  if (image) openLightbox(image.currentSrc || image.src, image.alt);
+});

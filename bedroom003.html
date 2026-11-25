@@ -16,7 +16,8 @@
       <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
     </div>
 
-    <nav class="site-nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="nav-toggle-label">Menu</span></button>
+    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
       <a href="index.html" class="nav-link active">Portfólio 3D</a>
       <a href="detalhamento.html" class="nav-link">Portfólio Detalhamento</a>
       <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>
@@ -36,24 +37,24 @@
       <div class="module-text-container">
         <p>Projeto autoral de interiores suíte. Modelado e renderizado no Blender.</p>
       </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/bedroom003/img_01.png')">
-        <img src="assets/images/bedroom003/img_01.png" alt="Bedroom.003" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/bedroom003/img_02.png')">
-        <img src="assets/images/bedroom003/img_02.png" alt="Bedroom.003" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/bedroom003/img_03.png')">
-        <img src="assets/images/bedroom003/img_03.png" alt="Bedroom.003" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/bedroom003/img_04.png')">
-        <img src="assets/images/bedroom003/img_04.png" alt="Bedroom.003" class="module-img" loading="lazy" />
-      </div>
-      <div class="module-img-container" onclick="openLightbox('assets/images/bedroom003/img_05.png')">
-        <img src="assets/images/bedroom003/img_05.png" alt="Bedroom.003" class="module-img" loading="lazy" />
-      </div>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/bedroom003/img_01.png" alt="Bedroom.003" class="module-img" loading="eager"  width="3072" height="1536"  fetchpriority="high" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/bedroom003/img_02.png" alt="Bedroom.003" class="module-img" loading="lazy"  width="1536" height="1536" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/bedroom003/img_03.png" alt="Bedroom.003" class="module-img" loading="lazy"  width="1536" height="1536" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/bedroom003/img_04.png" alt="Bedroom.003" class="module-img" loading="lazy"  width="1536" height="1536" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/bedroom003/img_05.png" alt="Bedroom.003" class="module-img" loading="lazy"  width="3072" height="1536" />
+      </button>
     </div>
 
-    <nav class="project-navigation" id="project-nav">
+    <nav class="project-navigation" id="project-nav" aria-label="Navegação entre projetos">
       <div>
         <a href="coffeeshop001.html">← Coffee.Shop.001</a>
       </div>
@@ -67,10 +68,10 @@
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
-    <button class="lightbox-close" aria-label="Fechar">&times;</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="Ampliação" onclick="event.stopPropagation()" />
-  </div>
+  <dialog class="lightbox-modal" id="lightbox-modal" closedby="any" aria-label="Visualização ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </dialog>
 
   <!-- Site Footer -->
   <footer class="site-footer">

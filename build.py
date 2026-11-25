@@ -1,6 +1,9 @@
 import os
 import json
 import glob
+import html
+import struct
+import re
 
 # ==========================================================
 # BUILDER UNIFICADO COM SUPORTE A CATEGORIAS DINÂMICAS
@@ -13,7 +16,10 @@ HEADER_TEMPLATE = """  <!-- Site Header -->
       <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
     </div>
 
-    <nav class="site-nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
 {nav_links}
     </nav>
   </header>"""
@@ -25,6 +31,43 @@ FOOTER_HTML = """  <!-- Site Footer -->
       <a href="admin/" class="admin-link" title="Painel de Edição">Área de Edição</a>
     </div>
   </footer>"""
+
+def image_dimensions(source):
+    """Read common raster dimensions without adding a build dependency."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), source)
+    try:
+        with open(path, "rb") as image:
+            header = image.read(24)
+            if header.startswith(b"\x89PNG\r\n\x1a\n"):
+                return struct.unpack(">II", header[16:24])
+            if header[:3] == b"GIF":
+                return struct.unpack("<HH", header[6:10])
+            if header[:2] != b"\xff\xd8":
+                return None
+            image.seek(2)
+            while True:
+                marker = image.read(1)
+                if not marker:
+                    return None
+                if marker != b"\xff":
+                    continue
+                while marker == b"\xff":
+                    marker = image.read(1)
+                if marker in (b"\xd8", b"\xd9"):
+                    continue
+                length_data = image.read(2)
+                if len(length_data) != 2:
+                    return None
+                length = struct.unpack(">H", length_data)[0]
+                if marker in (b"\xc0", b"\xc1", b"\xc2", b"\xc3", b"\xc5", b"\xc6", b"\xc7", b"\xc9", b"\xca", b"\xcb", b"\xcd", b"\xce", b"\xcf"):
+                    frame = image.read(5)
+                    height, width = struct.unpack(">HH", frame[1:5])
+                    return width, height
+                image.seek(length - 2, os.SEEK_CUR)
+    except (OSError, struct.error, ValueError):
+        return None
+
+    return None
 
 GRID_PAGE_TEMPLATE = """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -41,6 +84,7 @@ GRID_PAGE_TEMPLATE = """<!DOCTYPE html>
 
   <!-- Main Content -->
   <main class="main-content">
+    <h1 class="visually-hidden">{page_title}</h1>
     <div class="projects-grid" id="projects-grid">
 {cards_html}
     </div>
@@ -77,7 +121,7 @@ PROJECT_PAGE_TEMPLATE = """<!DOCTYPE html>
 {modules_html}
     </div>
 
-    <nav class="project-navigation" id="project-nav">
+    <nav class="project-navigation" id="project-nav" aria-label="Navegação entre projetos">
       <div>
         {prev_link}
       </div>
@@ -91,10 +135,10 @@ PROJECT_PAGE_TEMPLATE = """<!DOCTYPE html>
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
-    <button class="lightbox-close" aria-label="Fechar">&times;</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="Ampliação" onclick="event.stopPropagation()" />
-  </div>
+  <dialog class="lightbox-modal" id="lightbox-modal" closedby="any" aria-label="Visualização ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </dialog>
 
 {footer}
 
@@ -129,6 +173,9 @@ def build():
         ]
 
     categories.sort(key=lambda x: x.get("order", 999))
+    for category in categories:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(category.get("slug", ""))):
+            raise ValueError(f"Slug de categoria inválido: {category.get('slug')!r}")
     with open(os.path.join(data_dir, "categories.json"), "w", encoding="utf-8") as fp:
         json.dump(categories, fp, indent=2, ensure_ascii=False)
 
@@ -150,6 +197,8 @@ def build():
                         "order": data.get("order", 999),
                         "local_cover": data.get("cover", ""),
                         "cover_img": data.get("cover", ""),
+                        "cover_width": (image_dimensions(data.get("cover", "")) or (None, None))[0],
+                        "cover_height": (image_dimensions(data.get("cover", "")) or (None, None))[1],
                         "modules": []
                     }
                     for m in data.get("modules", []):
@@ -158,7 +207,9 @@ def build():
                             normalized["modules"].append({
                                 "type": "image",
                                 "local_src": img_src,
-                                "src": img_src
+                                "src": img_src,
+                                "width": (image_dimensions(img_src) or (None, None))[0],
+                                "height": (image_dimensions(img_src) or (None, None))[1]
                             })
                         elif m.get("type") == "text":
                             normalized["modules"].append({
@@ -170,6 +221,9 @@ def build():
                     print(f"Erro lendo projeto {f}: {e}")
 
     projects.sort(key=lambda x: x.get("order", 999))
+    for project in projects:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(project.get("slug", ""))):
+            raise ValueError(f"Slug de projeto inválido: {project.get('slug')!r}")
     with open(os.path.join(data_dir, "projects.json"), "w", encoding="utf-8") as fp:
         json.dump(projects, fp, indent=2, ensure_ascii=False)
 
@@ -183,7 +237,7 @@ def build():
             c_name = c["name"]
             url = "index.html" if c_slug == "work" else f"{c_slug}.html"
             is_active = " active" if active_slug == c_slug else ""
-            links.append(f'      <a href="{url}" class="nav-link{is_active}">{c_name}</a>')
+            links.append(f'      <a href="{html.escape(url, quote=True)}" class="nav-link{is_active}">{html.escape(c_name)}</a>')
         
         links.append('      <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>')
         links.append('      <a href="https://www.linkedin.com/in/vinicius-domingues-596ab3199/" target="_blank" rel="noopener" class="nav-link nav-social">LinkedIn</a>')
@@ -198,20 +252,26 @@ def build():
         cat_projects = [p for p in projects if p["category"] == c_slug]
 
         cards = []
-        for p in cat_projects:
-            cards.append(f"""      <a href="{p['slug']}.html" class="project-card" data-slug="{p['slug']}">
+        for card_index, p in enumerate(cat_projects):
+            safe_slug = html.escape(p['slug'], quote=True)
+            safe_cover = html.escape(p['local_cover'], quote=True)
+            safe_title = html.escape(p['title'])
+            safe_date = html.escape(str(p.get('date', '')))
+            dimensions = image_dimensions(p['local_cover'])
+            dimension_attrs = f' width="{dimensions[0]}" height="{dimensions[1]}"' if dimensions else ""
+            cards.append(f"""      <a href="{safe_slug}.html" class="project-card" data-slug="{safe_slug}">
         <div class="project-thumb-wrap">
-          <img src="{p['local_cover']}" alt="{p['title']}" class="project-thumb" loading="lazy" />
+          <img src="{safe_cover}" alt="{safe_title}" class="project-thumb" loading="{'eager' if card_index == 0 else 'lazy'}" decoding="async"{' fetchpriority="high"' if card_index == 0 else ''}{dimension_attrs} />
         </div>
         <div class="project-info">
-          <span class="project-name">{p['title']}</span>
-          <span class="project-year">{p.get('date', '')}</span>
+          <span class="project-name">{safe_title}</span>
+          <span class="project-year">{safe_date}</span>
         </div>
       </a>""")
 
         page_html = GRID_PAGE_TEMPLATE.format(
-            page_title=c_name,
-            category_name=c_name,
+            page_title=html.escape(c_name),
+            category_name=html.escape(c_name),
             header=HEADER_TEMPLATE.format(nav_links=render_nav(c_slug)),
             cards_html="\n".join(cards) if cards else '<p style="text-align:center; grid-column: 1/-1; padding: 40px; color:#888;">Nenhum projeto cadastrado nesta categoria ainda.</p>',
             footer=FOOTER_HTML
@@ -233,8 +293,11 @@ def build():
         with open(contact_path, "r", encoding="utf-8") as fp:
             c_content = fp.read()
         # Substitui apenas a tag <nav class="site-nav">...</nav>
-        import re
-        c_content = re.sub(r'<nav class="site-nav">.*?</nav>', f'<nav class="site-nav">\n{render_nav("contact")}\n    </nav>', c_content, flags=re.DOTALL)
+        nav_markup = f'<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="nav-toggle-label">Menu</span></button>\n    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">\n{render_nav("contact")}\n    </nav>'
+        if 'class="nav-toggle"' not in c_content:
+            c_content = c_content.replace('<nav class="site-nav">', nav_markup, 1)
+        else:
+            c_content = re.sub(r'<nav class="site-nav"[^>]*>.*?</nav>', f'<nav class="site-nav" id="site-navigation" aria-label="Navegação principal">\n{render_nav("contact")}\n    </nav>', c_content, flags=re.DOTALL)
         with open(contact_path, "w", encoding="utf-8") as fp:
             fp.write(c_content)
 
@@ -252,37 +315,43 @@ def build():
         prev_p = projects[idx - 1] if idx > 0 else None
         next_p = projects[idx + 1] if idx < len(projects) - 1 else None
 
-        prev_link = f'<a href="{prev_p["slug"]}.html">← {prev_p["title"]}</a>' if prev_p else ""
-        next_link = f'<a href="{next_p["slug"]}.html">{next_p["title"]} →</a>' if next_p else ""
-        back_url = "index.html" if category == "work" else f"{category}.html"
+        prev_link = f'<a href="{html.escape(prev_p["slug"], quote=True)}.html">← {html.escape(prev_p["title"])}</a>' if prev_p else ""
+        next_link = f'<a href="{html.escape(next_p["slug"], quote=True)}.html">{html.escape(next_p["title"])} →</a>' if next_p else ""
+        back_url = "index.html" if category == "work" else f"{html.escape(category, quote=True)}.html"
 
         modules_parts = []
         meta_desc_parts = []
+        first_image = True
         for m in p.get("modules", []):
             if m.get("type") == "text":
-                text_content = m.get("content", "").replace("\n", "<br>")
+                text_content = m.get("content", "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#x27;").replace("\n", "<br>")
                 meta_desc_parts.append(m.get("content", ""))
                 modules_parts.append(f"""      <div class="module-text-container">
         <p>{text_content}</p>
       </div>""")
             elif m.get("type") == "image":
                 img_src = m.get("local_src") or m.get("src", "")
-                modules_parts.append(f"""      <div class="module-img-container" onclick="openLightbox('{img_src}')">
-        <img src="{img_src}" alt="{title}" class="module-img" loading="lazy" />
-      </div>""")
+                safe_src = html.escape(img_src, quote=True)
+                safe_title = html.escape(title, quote=True)
+                dimensions = image_dimensions(img_src)
+                dimension_attrs = f' width="{dimensions[0]}" height="{dimensions[1]}"' if dimensions else ""
+                modules_parts.append(f"""      <button class="module-img-container" type="button">
+        <img src="{safe_src}" alt="{safe_title}" class="module-img" loading="{'eager' if first_image else 'lazy'}" decoding="async"{' fetchpriority="high"' if first_image else ''}{dimension_attrs} />
+      </button>""")
+                first_image = False
 
-        meta_desc = (" ".join(meta_desc_parts)[:150] or f"Projeto {title} - {cat_name} de Vinicius Domingues.").replace('"', '&quot;')
+        meta_desc = (" ".join(meta_desc_parts)[:150] or f"Projeto {title} - {cat_name} de Vinicius Domingues.").replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
         proj_html = PROJECT_PAGE_TEMPLATE.format(
-            title=title,
+            title=html.escape(title),
             meta_desc=meta_desc,
             header=HEADER_TEMPLATE.format(nav_links=render_nav(category)),
-            date_meta=date_meta,
+            date_meta=html.escape(date_meta),
             modules_html="\n".join(modules_parts),
             prev_link=prev_link,
             next_link=next_link,
             back_url=back_url,
-            back_label=cat_name,
+            back_label=html.escape(cat_name),
             footer=FOOTER_HTML
         )
 
