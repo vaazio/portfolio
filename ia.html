@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA - Vinicius Domingues</title>
+  <meta name="description" content="Projetos de IA - Vinicius Domingues." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://ui-sdk.dev/web@0.css" />
+  <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="logo-area">
+      <a href="index.html" class="site-title">Vinicius Domingues</a>
+      <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
+    </div>
+
+    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
+      <a href="index.html" class="nav-link">Portfólio 3D</a>
+      <a href="detalhamento.html" class="nav-link">Portfólio Detalhamento</a>
+      <a href="ia.html" class="nav-link active" aria-current="page">IA</a>
+      <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>
+      <a href="https://www.linkedin.com/in/vinicius-domingues-596ab3199/" target="_blank" rel="noopener" class="nav-link nav-social">LinkedIn</a>
+      <a href="contact.html" class="nav-link">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="portfolio-intro" aria-labelledby="page-heading">
+      <p class="eyebrow">VINI DOMINGUES · ESTÚDIO INDEPENDENTE</p>
+      <h1 id="page-heading">IA</h1>
+      <p class="intro-copy">Experimentos visuais entre arquitetura, imagem e inteligência artificial.</p>
+      <a class="intro-link" href="contact.html">Vamos conversar <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <a class="feature-project" href="teste.html" aria-label="Ver projeto Teste">
+      <img src="https://picsum.photos/id/106/1920/1280.webp" alt="" loading="eager" decoding="async" fetchpriority="high" />
+      <span class="feature-scrim" aria-hidden="true"></span>
+      <span class="feature-caption"><span class="eyebrow">Projeto em destaque · 2026</span><span class="feature-title">Teste</span><span class="feature-action">Explorar projeto <span aria-hidden="true">↗</span></span></span>
+    </a>
+
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Portfólio selecionado</p>
+          <h2 id="gallery-heading">Projetos</h2>
+        </div>
+        <p class="project-count">1 projetos</p>
+      </div>
+      <ui-tabs class="portfolio-tabs" default-value="selected">
+        <ui-tabs-list aria-label="Visualização dos projetos">
+      <ui-tabs-tab value="selected"><button type="button">Seleção</button></ui-tabs-tab>
+          <ui-tabs-tab value="all"><button type="button">Arquivo completo</button></ui-tabs-tab>
+        </ui-tabs-list>
+        <ui-tabs-panel value="selected">
+          <div class="projects-grid projects-grid-featured"><a href="teste.html" class="project-card" data-slug="teste">
+            <div class="project-thumb-wrap"><img src="https://picsum.photos/id/106/1920/1280.webp" alt="Teste" class="project-thumb" loading="eager" decoding="async" fetchpriority="high" /></div>
+            <div class="project-info"><span class="project-name">Teste</span><span class="project-year">2026</span></div>
+          </a></div>
+        </ui-tabs-panel>
+        <ui-tabs-panel value="all" hidden>
+          <div class="projects-grid">      <a href="teste.html" class="project-card" data-slug="teste">
+        <div class="project-thumb-wrap">
+          <img src="https://picsum.photos/id/106/1920/1280.webp" alt="Teste" class="project-thumb" loading="eager" decoding="async" fetchpriority="high" />
+        </div>
+        <div class="project-info">
+          <span class="project-name">Teste</span>
+          <span class="project-year">2026</span>
+        </div>
+      </a></div>
+        </ui-tabs-panel>
+      </ui-tabs>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div>&copy; 2026 Vinicius Domingues. Todos os direitos reservados.</div>
+    <div>
+      <a href="admin/" class="admin-link" title="Painel de Edição">Área de Edição</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/ui-sdk.js"></script>
+</body>
+</html>

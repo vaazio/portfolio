@@ -7,31 +7,63 @@
     "order": 1,
     "local_cover": "assets/images/copy-of-retc/cover.jpg",
     "cover_img": "assets/images/copy-of-retc/cover.jpg",
+    "cover_width": 4500,
+    "cover_height": 3518,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/copy-of-retc/img_01.png",
-        "src": "assets/images/copy-of-retc/img_01.png"
+        "src": "assets/images/copy-of-retc/img_01.png",
+        "width": 9933,
+        "height": 14043
       },
       {
         "type": "image",
         "local_src": "assets/images/copy-of-retc/img_02.png",
-        "src": "assets/images/copy-of-retc/img_02.png"
+        "src": "assets/images/copy-of-retc/img_02.png",
+        "width": 9933,
+        "height": 14043
       },
       {
         "type": "image",
         "local_src": "assets/images/copy-of-retc/img_03.png",
-        "src": "assets/images/copy-of-retc/img_03.png"
+        "src": "assets/images/copy-of-retc/img_03.png",
+        "width": 9933,
+        "height": 14043
       },
       {
         "type": "image",
         "local_src": "assets/images/copy-of-retc/img_04.jpg",
-        "src": "assets/images/copy-of-retc/img_04.jpg"
+        "src": "assets/images/copy-of-retc/img_04.jpg",
+        "width": 4500,
+        "height": 6000
       },
       {
         "type": "image",
         "local_src": "assets/images/copy-of-retc/img_05.jpg",
-        "src": "assets/images/copy-of-retc/img_05.jpg"
+        "src": "assets/images/copy-of-retc/img_05.jpg",
+        "width": 6000,
+        "height": 4000
+      }
+    ]
+  },
+  {
+    "slug": "teste",
+    "title": "Teste",
+    "date": "2026",
+    "category": "ia",
+    "order": 1,
+    "local_cover": "https://picsum.photos/id/106/1920/1280.webp",
+    "cover_img": "https://picsum.photos/id/106/1920/1280.webp",
+    "cover_width": null,
+    "cover_height": null,
+    "modules": [
+      {
+        "type": "image",
+        "local_src": "https://picsum.photos/id/337/1920/1280.webp",
+        "src": "https://picsum.photos/id/337/1920/1280.webp",
+        "width": null,
+        "height": null
       }
     ]
   },
@@ -43,46 +75,64 @@
     "order": 2,
     "local_cover": "assets/images/copia-de-piscina-e-pergolado/cover.jpg",
     "cover_img": "assets/images/copia-de-piscina-e-pergolado/cover.jpg",
+    "cover_width": 2946,
+    "cover_height": 2304,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/copia-de-piscina-e-pergolado/img_01.png",
-        "src": "assets/images/copia-de-piscina-e-pergolado/img_01.png"
+        "src": "assets/images/copia-de-piscina-e-pergolado/img_01.png",
+        "width": 18413,
+        "height": 9933
       },
       {
         "type": "image",
         "local_src": "assets/images/copia-de-piscina-e-pergolado/img_02.png",
-        "src": "assets/images/copia-de-piscina-e-pergolado/img_02.png"
+        "src": "assets/images/copia-de-piscina-e-pergolado/img_02.png",
+        "width": 18413,
+        "height": 9933
       },
       {
         "type": "image",
         "local_src": "assets/images/copia-de-piscina-e-pergolado/img_03.png",
-        "src": "assets/images/copia-de-piscina-e-pergolado/img_03.png"
+        "src": "assets/images/copia-de-piscina-e-pergolado/img_03.png",
+        "width": 14043,
+        "height": 7016
       },
       {
         "type": "image",
         "local_src": "assets/images/copia-de-piscina-e-pergolado/img_04.png",
-        "src": "assets/images/copia-de-piscina-e-pergolado/img_04.png"
+        "src": "assets/images/copia-de-piscina-e-pergolado/img_04.png",
+        "width": 12862,
+        "height": 4961
       },
       {
         "type": "image",
         "local_src": "assets/images/copia-de-piscina-e-pergolado/img_05.png",
-        "src": "assets/images/copia-de-piscina-e-pergolado/img_05.png"
+        "src": "assets/images/copia-de-piscina-e-pergolado/img_05.png",
+        "width": 9933,
+        "height": 7016
       },
       {
         "type": "image",
         "local_src": "assets/images/copia-de-piscina-e-pergolado/img_06.png",
-        "src": "assets/images/copia-de-piscina-e-pergolado/img_06.png"
+        "src": "assets/images/copia-de-piscina-e-pergolado/img_06.png",
+        "width": 4096,
+        "height": 2304
       },
       {
         "type": "image",
         "local_src": "assets/images/copia-de-piscina-e-pergolado/img_07.png",
-        "src": "assets/images/copia-de-piscina-e-pergolado/img_07.png"
+        "src": "assets/images/copia-de-piscina-e-pergolado/img_07.png",
+        "width": 4096,
+        "height": 2304
       },
       {
         "type": "image",
         "local_src": "assets/images/copia-de-piscina-e-pergolado/img_08.jpg",
-        "src": "assets/images/copia-de-piscina-e-pergolado/img_08.jpg"
+        "src": "assets/images/copia-de-piscina-e-pergolado/img_08.jpg",
+        "width": 3000,
+        "height": 1688
       }
     ]
   },
@@ -94,31 +144,43 @@
     "order": 3,
     "local_cover": "assets/images/empreendimento001/cover.png",
     "cover_img": "assets/images/empreendimento001/cover.png",
+    "cover_width": 1380,
+    "cover_height": 1080,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/empreendimento001/img_01.png",
-        "src": "assets/images/empreendimento001/img_01.png"
+        "src": "assets/images/empreendimento001/img_01.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/empreendimento001/img_02.png",
-        "src": "assets/images/empreendimento001/img_02.png"
+        "src": "assets/images/empreendimento001/img_02.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/empreendimento001/img_03.png",
-        "src": "assets/images/empreendimento001/img_03.png"
+        "src": "assets/images/empreendimento001/img_03.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/empreendimento001/img_04.png",
-        "src": "assets/images/empreendimento001/img_04.png"
+        "src": "assets/images/empreendimento001/img_04.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/empreendimento001/img_05.png",
-        "src": "assets/images/empreendimento001/img_05.png"
+        "src": "assets/images/empreendimento001/img_05.png",
+        "width": 1920,
+        "height": 1080
       }
     ]
   },
@@ -130,31 +192,43 @@
     "order": 4,
     "local_cover": "assets/images/kidsroom002/cover.jpg",
     "cover_img": "assets/images/kidsroom002/cover.jpg",
+    "cover_width": 4096,
+    "cover_height": 3203,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/kidsroom002/img_01.jpg",
-        "src": "assets/images/kidsroom002/img_01.jpg"
+        "src": "assets/images/kidsroom002/img_01.jpg",
+        "width": 4096,
+        "height": 4096
       },
       {
         "type": "image",
         "local_src": "assets/images/kidsroom002/img_02.jpg",
-        "src": "assets/images/kidsroom002/img_02.jpg"
+        "src": "assets/images/kidsroom002/img_02.jpg",
+        "width": 4096,
+        "height": 4096
       },
       {
         "type": "image",
         "local_src": "assets/images/kidsroom002/img_03.jpg",
-        "src": "assets/images/kidsroom002/img_03.jpg"
+        "src": "assets/images/kidsroom002/img_03.jpg",
+        "width": 4096,
+        "height": 4096
       },
       {
         "type": "image",
         "local_src": "assets/images/kidsroom002/img_04.jpg",
-        "src": "assets/images/kidsroom002/img_04.jpg"
+        "src": "assets/images/kidsroom002/img_04.jpg",
+        "width": 4096,
+        "height": 4096
       },
       {
         "type": "image",
         "local_src": "assets/images/kidsroom002/img_05.jpg",
-        "src": "assets/images/kidsroom002/img_05.jpg"
+        "src": "assets/images/kidsroom002/img_05.jpg",
+        "width": 4096,
+        "height": 4096
       },
       {
         "type": "text",
@@ -170,6 +244,8 @@
     "order": 5,
     "local_cover": "assets/images/ream/cover.jpg",
     "cover_img": "assets/images/ream/cover.jpg",
+    "cover_width": 1380,
+    "cover_height": 1080,
     "modules": [
       {
         "type": "text",
@@ -178,62 +254,86 @@
       {
         "type": "image",
         "local_src": "assets/images/ream/img_01.jpg",
-        "src": "assets/images/ream/img_01.jpg"
+        "src": "assets/images/ream/img_01.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_02.jpg",
-        "src": "assets/images/ream/img_02.jpg"
+        "src": "assets/images/ream/img_02.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_03.jpg",
-        "src": "assets/images/ream/img_03.jpg"
+        "src": "assets/images/ream/img_03.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_04.jpg",
-        "src": "assets/images/ream/img_04.jpg"
+        "src": "assets/images/ream/img_04.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_05.jpg",
-        "src": "assets/images/ream/img_05.jpg"
+        "src": "assets/images/ream/img_05.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_06.jpg",
-        "src": "assets/images/ream/img_06.jpg"
+        "src": "assets/images/ream/img_06.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_07.jpg",
-        "src": "assets/images/ream/img_07.jpg"
+        "src": "assets/images/ream/img_07.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_08.jpg",
-        "src": "assets/images/ream/img_08.jpg"
+        "src": "assets/images/ream/img_08.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_09.jpg",
-        "src": "assets/images/ream/img_09.jpg"
+        "src": "assets/images/ream/img_09.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_10.jpg",
-        "src": "assets/images/ream/img_10.jpg"
+        "src": "assets/images/ream/img_10.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_11.jpg",
-        "src": "assets/images/ream/img_11.jpg"
+        "src": "assets/images/ream/img_11.jpg",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/ream/img_12.jpg",
-        "src": "assets/images/ream/img_12.jpg"
+        "src": "assets/images/ream/img_12.jpg",
+        "width": 1920,
+        "height": 1080
       }
     ]
   },
@@ -245,6 +345,8 @@
     "order": 6,
     "local_cover": "assets/images/relb/cover.png",
     "cover_img": "assets/images/relb/cover.png",
+    "cover_width": 1380,
+    "cover_height": 1080,
     "modules": [
       {
         "type": "text",
@@ -253,72 +355,100 @@
       {
         "type": "image",
         "local_src": "assets/images/relb/img_01.png",
-        "src": "assets/images/relb/img_01.png"
+        "src": "assets/images/relb/img_01.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_02.png",
-        "src": "assets/images/relb/img_02.png"
+        "src": "assets/images/relb/img_02.png",
+        "width": 1920,
+        "height": 812
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_03.png",
-        "src": "assets/images/relb/img_03.png"
+        "src": "assets/images/relb/img_03.png",
+        "width": 1920,
+        "height": 810
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_04.png",
-        "src": "assets/images/relb/img_04.png"
+        "src": "assets/images/relb/img_04.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_05.png",
-        "src": "assets/images/relb/img_05.png"
+        "src": "assets/images/relb/img_05.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_06.png",
-        "src": "assets/images/relb/img_06.png"
+        "src": "assets/images/relb/img_06.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_07.png",
-        "src": "assets/images/relb/img_07.png"
+        "src": "assets/images/relb/img_07.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_08.png",
-        "src": "assets/images/relb/img_08.png"
+        "src": "assets/images/relb/img_08.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_09.png",
-        "src": "assets/images/relb/img_09.png"
+        "src": "assets/images/relb/img_09.png",
+        "width": 1080,
+        "height": 1920
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_10.png",
-        "src": "assets/images/relb/img_10.png"
+        "src": "assets/images/relb/img_10.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_11.png",
-        "src": "assets/images/relb/img_11.png"
+        "src": "assets/images/relb/img_11.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_12.png",
-        "src": "assets/images/relb/img_12.png"
+        "src": "assets/images/relb/img_12.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_13.png",
-        "src": "assets/images/relb/img_13.png"
+        "src": "assets/images/relb/img_13.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/relb/img_14.png",
-        "src": "assets/images/relb/img_14.png"
+        "src": "assets/images/relb/img_14.png",
+        "width": 1920,
+        "height": 1080
       }
     ]
   },
@@ -330,6 +460,8 @@
     "order": 7,
     "local_cover": "assets/images/regm/cover.png",
     "cover_img": "assets/images/regm/cover.png",
+    "cover_width": 1080,
+    "cover_height": 844,
     "modules": [
       {
         "type": "text",
@@ -338,97 +470,135 @@
       {
         "type": "image",
         "local_src": "assets/images/regm/img_01.png",
-        "src": "assets/images/regm/img_01.png"
+        "src": "assets/images/regm/img_01.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_02.png",
-        "src": "assets/images/regm/img_02.png"
+        "src": "assets/images/regm/img_02.png",
+        "width": 1080,
+        "height": 1920
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_03.png",
-        "src": "assets/images/regm/img_03.png"
+        "src": "assets/images/regm/img_03.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_04.png",
-        "src": "assets/images/regm/img_04.png"
+        "src": "assets/images/regm/img_04.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_05.png",
-        "src": "assets/images/regm/img_05.png"
+        "src": "assets/images/regm/img_05.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_06.png",
-        "src": "assets/images/regm/img_06.png"
+        "src": "assets/images/regm/img_06.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_07.png",
-        "src": "assets/images/regm/img_07.png"
+        "src": "assets/images/regm/img_07.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_08.png",
-        "src": "assets/images/regm/img_08.png"
+        "src": "assets/images/regm/img_08.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_09.png",
-        "src": "assets/images/regm/img_09.png"
+        "src": "assets/images/regm/img_09.png",
+        "width": 1080,
+        "height": 1920
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_10.png",
-        "src": "assets/images/regm/img_10.png"
+        "src": "assets/images/regm/img_10.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_11.png",
-        "src": "assets/images/regm/img_11.png"
+        "src": "assets/images/regm/img_11.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_12.png",
-        "src": "assets/images/regm/img_12.png"
+        "src": "assets/images/regm/img_12.png",
+        "width": 1080,
+        "height": 1920
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_13.png",
-        "src": "assets/images/regm/img_13.png"
+        "src": "assets/images/regm/img_13.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_14.png",
-        "src": "assets/images/regm/img_14.png"
+        "src": "assets/images/regm/img_14.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_15.png",
-        "src": "assets/images/regm/img_15.png"
+        "src": "assets/images/regm/img_15.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_16.png",
-        "src": "assets/images/regm/img_16.png"
+        "src": "assets/images/regm/img_16.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_17.png",
-        "src": "assets/images/regm/img_17.png"
+        "src": "assets/images/regm/img_17.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_18.png",
-        "src": "assets/images/regm/img_18.png"
+        "src": "assets/images/regm/img_18.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/regm/img_19.png",
-        "src": "assets/images/regm/img_19.png"
+        "src": "assets/images/regm/img_19.png",
+        "width": 1920,
+        "height": 1080
       }
     ]
   },
@@ -440,6 +610,8 @@
     "order": 8,
     "local_cover": "assets/images/reft/cover.png",
     "cover_img": "assets/images/reft/cover.png",
+    "cover_width": 1380,
+    "cover_height": 1080,
     "modules": [
       {
         "type": "text",
@@ -448,152 +620,212 @@
       {
         "type": "image",
         "local_src": "assets/images/reft/img_01.png",
-        "src": "assets/images/reft/img_01.png"
+        "src": "assets/images/reft/img_01.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_02.png",
-        "src": "assets/images/reft/img_02.png"
+        "src": "assets/images/reft/img_02.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_03.png",
-        "src": "assets/images/reft/img_03.png"
+        "src": "assets/images/reft/img_03.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_04.png",
-        "src": "assets/images/reft/img_04.png"
+        "src": "assets/images/reft/img_04.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_05.png",
-        "src": "assets/images/reft/img_05.png"
+        "src": "assets/images/reft/img_05.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_06.png",
-        "src": "assets/images/reft/img_06.png"
+        "src": "assets/images/reft/img_06.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_07.png",
-        "src": "assets/images/reft/img_07.png"
+        "src": "assets/images/reft/img_07.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_08.png",
-        "src": "assets/images/reft/img_08.png"
+        "src": "assets/images/reft/img_08.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_09.png",
-        "src": "assets/images/reft/img_09.png"
+        "src": "assets/images/reft/img_09.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_10.png",
-        "src": "assets/images/reft/img_10.png"
+        "src": "assets/images/reft/img_10.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_11.png",
-        "src": "assets/images/reft/img_11.png"
+        "src": "assets/images/reft/img_11.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_12.png",
-        "src": "assets/images/reft/img_12.png"
+        "src": "assets/images/reft/img_12.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_13.png",
-        "src": "assets/images/reft/img_13.png"
+        "src": "assets/images/reft/img_13.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_14.png",
-        "src": "assets/images/reft/img_14.png"
+        "src": "assets/images/reft/img_14.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_15.png",
-        "src": "assets/images/reft/img_15.png"
+        "src": "assets/images/reft/img_15.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_16.png",
-        "src": "assets/images/reft/img_16.png"
+        "src": "assets/images/reft/img_16.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_17.png",
-        "src": "assets/images/reft/img_17.png"
+        "src": "assets/images/reft/img_17.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_18.png",
-        "src": "assets/images/reft/img_18.png"
+        "src": "assets/images/reft/img_18.png",
+        "width": 1080,
+        "height": 1920
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_19.png",
-        "src": "assets/images/reft/img_19.png"
+        "src": "assets/images/reft/img_19.png",
+        "width": 1080,
+        "height": 1920
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_20.png",
-        "src": "assets/images/reft/img_20.png"
+        "src": "assets/images/reft/img_20.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_21.png",
-        "src": "assets/images/reft/img_21.png"
+        "src": "assets/images/reft/img_21.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_22.png",
-        "src": "assets/images/reft/img_22.png"
+        "src": "assets/images/reft/img_22.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_23.png",
-        "src": "assets/images/reft/img_23.png"
+        "src": "assets/images/reft/img_23.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_24.png",
-        "src": "assets/images/reft/img_24.png"
+        "src": "assets/images/reft/img_24.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_25.png",
-        "src": "assets/images/reft/img_25.png"
+        "src": "assets/images/reft/img_25.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_26.png",
-        "src": "assets/images/reft/img_26.png"
+        "src": "assets/images/reft/img_26.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_27.png",
-        "src": "assets/images/reft/img_27.png"
+        "src": "assets/images/reft/img_27.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_28.png",
-        "src": "assets/images/reft/img_28.png"
+        "src": "assets/images/reft/img_28.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_29.png",
-        "src": "assets/images/reft/img_29.png"
+        "src": "assets/images/reft/img_29.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/reft/img_30.png",
-        "src": "assets/images/reft/img_30.png"
+        "src": "assets/images/reft/img_30.png",
+        "width": 1920,
+        "height": 1080
       }
     ]
   },
@@ -605,6 +837,8 @@
     "order": 9,
     "local_cover": "assets/images/coffeeshop001/cover.png",
     "cover_img": "assets/images/coffeeshop001/cover.png",
+    "cover_width": 2160,
+    "cover_height": 1689,
     "modules": [
       {
         "type": "text",
@@ -613,12 +847,16 @@
       {
         "type": "image",
         "local_src": "assets/images/coffeeshop001/img_01.png",
-        "src": "assets/images/coffeeshop001/img_01.png"
+        "src": "assets/images/coffeeshop001/img_01.png",
+        "width": 2160,
+        "height": 2160
       },
       {
         "type": "image",
         "local_src": "assets/images/coffeeshop001/img_02.png",
-        "src": "assets/images/coffeeshop001/img_02.png"
+        "src": "assets/images/coffeeshop001/img_02.png",
+        "width": 2160,
+        "height": 2160
       },
       {
         "type": "text",
@@ -634,6 +872,8 @@
     "order": 10,
     "local_cover": "assets/images/bedroom003/cover.png",
     "cover_img": "assets/images/bedroom003/cover.png",
+    "cover_width": 1536,
+    "cover_height": 1201,
     "modules": [
       {
         "type": "text",
@@ -642,27 +882,37 @@
       {
         "type": "image",
         "local_src": "assets/images/bedroom003/img_01.png",
-        "src": "assets/images/bedroom003/img_01.png"
+        "src": "assets/images/bedroom003/img_01.png",
+        "width": 3072,
+        "height": 1536
       },
       {
         "type": "image",
         "local_src": "assets/images/bedroom003/img_02.png",
-        "src": "assets/images/bedroom003/img_02.png"
+        "src": "assets/images/bedroom003/img_02.png",
+        "width": 1536,
+        "height": 1536
       },
       {
         "type": "image",
         "local_src": "assets/images/bedroom003/img_03.png",
-        "src": "assets/images/bedroom003/img_03.png"
+        "src": "assets/images/bedroom003/img_03.png",
+        "width": 1536,
+        "height": 1536
       },
       {
         "type": "image",
         "local_src": "assets/images/bedroom003/img_04.png",
-        "src": "assets/images/bedroom003/img_04.png"
+        "src": "assets/images/bedroom003/img_04.png",
+        "width": 1536,
+        "height": 1536
       },
       {
         "type": "image",
         "local_src": "assets/images/bedroom003/img_05.png",
-        "src": "assets/images/bedroom003/img_05.png"
+        "src": "assets/images/bedroom003/img_05.png",
+        "width": 3072,
+        "height": 1536
       }
     ]
   },
@@ -674,6 +924,8 @@
     "order": 11,
     "local_cover": "assets/images/donatelabench/cover.png",
     "cover_img": "assets/images/donatelabench/cover.png",
+    "cover_width": 1920,
+    "cover_height": 1501,
     "modules": [
       {
         "type": "text",
@@ -682,12 +934,16 @@
       {
         "type": "image",
         "local_src": "assets/images/donatelabench/img_01.png",
-        "src": "assets/images/donatelabench/img_01.png"
+        "src": "assets/images/donatelabench/img_01.png",
+        "width": 2048,
+        "height": 2048
       },
       {
         "type": "image",
         "local_src": "assets/images/donatelabench/img_02.png",
-        "src": "assets/images/donatelabench/img_02.png"
+        "src": "assets/images/donatelabench/img_02.png",
+        "width": 3240,
+        "height": 3240
       }
     ]
   },
@@ -699,6 +955,8 @@
     "order": 12,
     "local_cover": "assets/images/bathroom003/cover.png",
     "cover_img": "assets/images/bathroom003/cover.png",
+    "cover_width": 1466,
+    "cover_height": 1146,
     "modules": [
       {
         "type": "text",
@@ -707,27 +965,37 @@
       {
         "type": "image",
         "local_src": "assets/images/bathroom003/img_01.png",
-        "src": "assets/images/bathroom003/img_01.png"
+        "src": "assets/images/bathroom003/img_01.png",
+        "width": 2160,
+        "height": 4320
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom003/img_02.png",
-        "src": "assets/images/bathroom003/img_02.png"
+        "src": "assets/images/bathroom003/img_02.png",
+        "width": 2160,
+        "height": 4320
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom003/img_03.png",
-        "src": "assets/images/bathroom003/img_03.png"
+        "src": "assets/images/bathroom003/img_03.png",
+        "width": 2160,
+        "height": 4320
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom003/img_04.png",
-        "src": "assets/images/bathroom003/img_04.png"
+        "src": "assets/images/bathroom003/img_04.png",
+        "width": 2160,
+        "height": 4320
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom003/img_05.png",
-        "src": "assets/images/bathroom003/img_05.png"
+        "src": "assets/images/bathroom003/img_05.png",
+        "width": 2160,
+        "height": 4320
       },
       {
         "type": "text",
@@ -743,6 +1011,8 @@
     "order": 13,
     "local_cover": "assets/images/hall002/cover.png",
     "cover_img": "assets/images/hall002/cover.png",
+    "cover_width": 1068,
+    "cover_height": 835,
     "modules": [
       {
         "type": "text",
@@ -751,7 +1021,9 @@
       {
         "type": "image",
         "local_src": "assets/images/hall002/img_01.png",
-        "src": "assets/images/hall002/img_01.png"
+        "src": "assets/images/hall002/img_01.png",
+        "width": 1068,
+        "height": 1335
       },
       {
         "type": "text",
@@ -760,7 +1032,9 @@
       {
         "type": "image",
         "local_src": "assets/images/hall002/img_02.jpg",
-        "src": "assets/images/hall002/img_02.jpg"
+        "src": "assets/images/hall002/img_02.jpg",
+        "width": 1068,
+        "height": 1335
       },
       {
         "type": "text",
@@ -776,16 +1050,22 @@
     "order": 14,
     "local_cover": "assets/images/gym001/cover.png",
     "cover_img": "assets/images/gym001/cover.png",
+    "cover_width": 2071,
+    "cover_height": 1620,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/gym001/img_01.png",
-        "src": "assets/images/gym001/img_01.png"
+        "src": "assets/images/gym001/img_01.png",
+        "width": 3240,
+        "height": 1620
       },
       {
         "type": "image",
         "local_src": "assets/images/gym001/img_02.png",
-        "src": "assets/images/gym001/img_02.png"
+        "src": "assets/images/gym001/img_02.png",
+        "width": 3240,
+        "height": 1620
       },
       {
         "type": "text",
@@ -801,11 +1081,15 @@
     "order": 15,
     "local_cover": "assets/images/hall001/cover.png",
     "cover_img": "assets/images/hall001/cover.png",
+    "cover_width": 1620,
+    "cover_height": 1267,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/hall001/img_01.png",
-        "src": "assets/images/hall001/img_01.png"
+        "src": "assets/images/hall001/img_01.png",
+        "width": 1620,
+        "height": 1620
       },
       {
         "type": "text",
@@ -821,6 +1105,8 @@
     "order": 16,
     "local_cover": "assets/images/bathroom002/cover.png",
     "cover_img": "assets/images/bathroom002/cover.png",
+    "cover_width": 3240,
+    "cover_height": 2534,
     "modules": [
       {
         "type": "text",
@@ -829,7 +1115,9 @@
       {
         "type": "image",
         "local_src": "assets/images/bathroom002/img_01.png",
-        "src": "assets/images/bathroom002/img_01.png"
+        "src": "assets/images/bathroom002/img_01.png",
+        "width": 3240,
+        "height": 3240
       },
       {
         "type": "text",
@@ -845,6 +1133,8 @@
     "order": 17,
     "local_cover": "assets/images/bathroom001/cover.png",
     "cover_img": "assets/images/bathroom001/cover.png",
+    "cover_width": 1620,
+    "cover_height": 1267,
     "modules": [
       {
         "type": "text",
@@ -853,12 +1143,16 @@
       {
         "type": "image",
         "local_src": "assets/images/bathroom001/img_01.png",
-        "src": "assets/images/bathroom001/img_01.png"
+        "src": "assets/images/bathroom001/img_01.png",
+        "width": 1620,
+        "height": 3240
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom001/img_02.png",
-        "src": "assets/images/bathroom001/img_02.png"
+        "src": "assets/images/bathroom001/img_02.png",
+        "width": 1620,
+        "height": 3240
       },
       {
         "type": "text",
@@ -867,7 +1161,9 @@
       {
         "type": "image",
         "local_src": "assets/images/bathroom001/img_03.jpg",
-        "src": "assets/images/bathroom001/img_03.jpg"
+        "src": "assets/images/bathroom001/img_03.jpg",
+        "width": 500,
+        "height": 816
       },
       {
         "type": "text",
@@ -883,6 +1179,8 @@
     "order": 18,
     "local_cover": "assets/images/house001/cover.png",
     "cover_img": "assets/images/house001/cover.png",
+    "cover_width": 1725,
+    "cover_height": 1350,
     "modules": [
       {
         "type": "text",
@@ -891,7 +1189,9 @@
       {
         "type": "image",
         "local_src": "assets/images/house001/img_01.png",
-        "src": "assets/images/house001/img_01.png"
+        "src": "assets/images/house001/img_01.png",
+        "width": 4050,
+        "height": 1350
       },
       {
         "type": "text",
@@ -907,31 +1207,39 @@
     "order": 19,
     "local_cover": "assets/images/livingdetail001/cover.png",
     "cover_img": "assets/images/livingdetail001/cover.png",
+    "cover_width": 1620,
+    "cover_height": 1267,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/livingdetail001/img_01.png",
-        "src": "assets/images/livingdetail001/img_01.png"
+        "src": "assets/images/livingdetail001/img_01.png",
+        "width": 1620,
+        "height": 1620
       }
     ]
   },
   {
     "slug": "stool001",
-    "title": "Stool.001",
+    "title": "Banquinho",
     "date": "2020",
     "category": "work",
     "order": 20,
     "local_cover": "assets/images/stool001/cover.png",
     "cover_img": "assets/images/stool001/cover.png",
+    "cover_width": 1080,
+    "cover_height": 844,
     "modules": [
+      {
+        "type": "text",
+        "content": "Banquinho modelado no blender, o objetivo foi criar um produto unico e simples com o foco na animação, que apesar de simples apresenta conceitos importantes da ferramenta."
+      },
       {
         "type": "image",
         "local_src": "assets/images/stool001/img_01.png",
-        "src": "assets/images/stool001/img_01.png"
-      },
-      {
-        "type": "text",
-        "content": "Stool.001"
+        "src": "assets/images/stool001/img_01.png",
+        "width": 1080,
+        "height": 1080
       }
     ]
   },
@@ -943,11 +1251,15 @@
     "order": 21,
     "local_cover": "assets/images/living001/cover.png",
     "cover_img": "assets/images/living001/cover.png",
+    "cover_width": 1400,
+    "cover_height": 1095,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/living001/img_01.png",
-        "src": "assets/images/living001/img_01.png"
+        "src": "assets/images/living001/img_01.png",
+        "width": 1500,
+        "height": 1500
       },
       {
         "type": "text",
@@ -963,11 +1275,15 @@
     "order": 22,
     "local_cover": "assets/images/bedroom001/cover.png",
     "cover_img": "assets/images/bedroom001/cover.png",
+    "cover_width": 1500,
+    "cover_height": 1173,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/bedroom001/img_01.png",
-        "src": "assets/images/bedroom001/img_01.png"
+        "src": "assets/images/bedroom001/img_01.png",
+        "width": 1500,
+        "height": 1500
       }
     ]
   },
@@ -979,11 +1295,15 @@
     "order": 23,
     "local_cover": "assets/images/boomerangchair001/cover.png",
     "cover_img": "assets/images/boomerangchair001/cover.png",
+    "cover_width": 3000,
+    "cover_height": 2346,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/boomerangchair001/img_01.png",
-        "src": "assets/images/boomerangchair001/img_01.png"
+        "src": "assets/images/boomerangchair001/img_01.png",
+        "width": 3000,
+        "height": 3000
       },
       {
         "type": "text",
@@ -999,11 +1319,15 @@
     "order": 24,
     "local_cover": "assets/images/homeoffice001/cover.png",
     "cover_img": "assets/images/homeoffice001/cover.png",
+    "cover_width": 1500,
+    "cover_height": 1173,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/homeoffice001/img_01.png",
-        "src": "assets/images/homeoffice001/img_01.png"
+        "src": "assets/images/homeoffice001/img_01.png",
+        "width": 1500,
+        "height": 1500
       },
       {
         "type": "text",
@@ -1019,11 +1343,15 @@
     "order": 25,
     "local_cover": "assets/images/kitchen001/cover.jpg",
     "cover_img": "assets/images/kitchen001/cover.jpg",
+    "cover_width": 917,
+    "cover_height": 718,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/kitchen001/img_01.jpg",
-        "src": "assets/images/kitchen001/img_01.jpg"
+        "src": "assets/images/kitchen001/img_01.jpg",
+        "width": 1080,
+        "height": 718
       },
       {
         "type": "text",
@@ -1039,46 +1367,64 @@
     "order": 26,
     "local_cover": "assets/images/piscina-e-pergolado/cover.png",
     "cover_img": "assets/images/piscina-e-pergolado/cover.png",
+    "cover_width": 1381,
+    "cover_height": 1080,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/piscina-e-pergolado/img_01.jpg",
-        "src": "assets/images/piscina-e-pergolado/img_01.jpg"
+        "src": "assets/images/piscina-e-pergolado/img_01.jpg",
+        "width": 4810,
+        "height": 3112
       },
       {
         "type": "image",
         "local_src": "assets/images/piscina-e-pergolado/img_02.jpg",
-        "src": "assets/images/piscina-e-pergolado/img_02.jpg"
+        "src": "assets/images/piscina-e-pergolado/img_02.jpg",
+        "width": 9934,
+        "height": 7016
       },
       {
         "type": "image",
         "local_src": "assets/images/piscina-e-pergolado/img_03.jpg",
-        "src": "assets/images/piscina-e-pergolado/img_03.jpg"
+        "src": "assets/images/piscina-e-pergolado/img_03.jpg",
+        "width": 10867,
+        "height": 7016
       },
       {
         "type": "image",
         "local_src": "assets/images/piscina-e-pergolado/img_04.jpg",
-        "src": "assets/images/piscina-e-pergolado/img_04.jpg"
+        "src": "assets/images/piscina-e-pergolado/img_04.jpg",
+        "width": 10867,
+        "height": 7016
       },
       {
         "type": "image",
         "local_src": "assets/images/piscina-e-pergolado/img_05.jpg",
-        "src": "assets/images/piscina-e-pergolado/img_05.jpg"
+        "src": "assets/images/piscina-e-pergolado/img_05.jpg",
+        "width": 10867,
+        "height": 7016
       },
       {
         "type": "image",
         "local_src": "assets/images/piscina-e-pergolado/img_06.jpg",
-        "src": "assets/images/piscina-e-pergolado/img_06.jpg"
+        "src": "assets/images/piscina-e-pergolado/img_06.jpg",
+        "width": 9934,
+        "height": 7016
       },
       {
         "type": "image",
         "local_src": "assets/images/piscina-e-pergolado/img_07.png",
-        "src": "assets/images/piscina-e-pergolado/img_07.png"
+        "src": "assets/images/piscina-e-pergolado/img_07.png",
+        "width": 1920,
+        "height": 1080
       },
       {
         "type": "image",
         "local_src": "assets/images/piscina-e-pergolado/img_08.png",
-        "src": "assets/images/piscina-e-pergolado/img_08.png"
+        "src": "assets/images/piscina-e-pergolado/img_08.png",
+        "width": 1920,
+        "height": 1080
       }
     ]
   },
@@ -1090,11 +1436,15 @@
     "order": 27,
     "local_cover": "assets/images/det-escada/cover.png",
     "cover_img": "assets/images/det-escada/cover.png",
+    "cover_width": 8969,
+    "cover_height": 7016,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/det-escada/img_01.png",
-        "src": "assets/images/det-escada/img_01.png"
+        "src": "assets/images/det-escada/img_01.png",
+        "width": 11220,
+        "height": 7016
       }
     ]
   },
@@ -1106,11 +1456,15 @@
     "order": 28,
     "local_cover": "assets/images/det-piscina/cover.png",
     "cover_img": "assets/images/det-piscina/cover.png",
+    "cover_width": 8969,
+    "cover_height": 7016,
     "modules": [
       {
         "type": "image",
         "local_src": "assets/images/det-piscina/img_01.png",
-        "src": "assets/images/det-piscina/img_01.png"
+        "src": "assets/images/det-piscina/img_01.png",
+        "width": 13583,
+        "height": 7016
       }
     ]
   },
@@ -1122,6 +1476,8 @@
     "order": 29,
     "local_cover": "assets/images/marcenaria/cover.png",
     "cover_img": "assets/images/marcenaria/cover.png",
+    "cover_width": 6342,
+    "cover_height": 4961,
     "modules": [
       {
         "type": "text",
@@ -1130,7 +1486,9 @@
       {
         "type": "image",
         "local_src": "assets/images/marcenaria/img_01.png",
-        "src": "assets/images/marcenaria/img_01.png"
+        "src": "assets/images/marcenaria/img_01.png",
+        "width": 7794,
+        "height": 4961
       }
     ]
   },
@@ -1142,6 +1500,8 @@
     "order": 30,
     "local_cover": "assets/images/bathroom003-2d/cover.jpg",
     "cover_img": "assets/images/bathroom003-2d/cover.jpg",
+    "cover_width": 10763,
+    "cover_height": 8419,
     "modules": [
       {
         "type": "text",
@@ -1150,27 +1510,37 @@
       {
         "type": "image",
         "local_src": "assets/images/bathroom003-2d/img_01.jpg",
-        "src": "assets/images/bathroom003-2d/img_01.jpg"
+        "src": "assets/images/bathroom003-2d/img_01.jpg",
+        "width": 11906,
+        "height": 8419
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom003-2d/img_02.jpg",
-        "src": "assets/images/bathroom003-2d/img_02.jpg"
+        "src": "assets/images/bathroom003-2d/img_02.jpg",
+        "width": 11906,
+        "height": 8419
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom003-2d/img_03.jpg",
-        "src": "assets/images/bathroom003-2d/img_03.jpg"
+        "src": "assets/images/bathroom003-2d/img_03.jpg",
+        "width": 11906,
+        "height": 8419
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom003-2d/img_04.jpg",
-        "src": "assets/images/bathroom003-2d/img_04.jpg"
+        "src": "assets/images/bathroom003-2d/img_04.jpg",
+        "width": 11906,
+        "height": 8419
       },
       {
         "type": "image",
         "local_src": "assets/images/bathroom003-2d/img_05.jpg",
-        "src": "assets/images/bathroom003-2d/img_05.jpg"
+        "src": "assets/images/bathroom003-2d/img_05.jpg",
+        "width": 11906,
+        "height": 8419
       }
     ]
   }

@@ -8,5 +8,10 @@
     "name": "Portfólio Detalhamento",
     "slug": "detalhamento",
     "order": 2
+  },
+  {
+    "name": "IA",
+    "slug": "ia",
+    "order": 3
   }
 ]

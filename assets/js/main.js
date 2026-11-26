@@ -13,7 +13,7 @@ function textWithBreaks(parent, value) {
 
 function projectLink(project, prefix = '', suffix = '') {
   const link = document.createElement('a');
-  link.href = `project.html?id=${encodeURIComponent(project.slug)}`;
+  link.href = `${encodeURIComponent(project.slug)}.html`;
   link.textContent = `${prefix}${project.title}${suffix}`;
   return link;
 }
@@ -49,10 +49,13 @@ async function renderGrid(category = 'work', containerId = 'projects-grid') {
     img.className = 'project-thumb';
     img.loading = index === 0 ? 'eager' : 'lazy';
     img.decoding = 'async';
-    if (index === 0) img.fetchPriority = 'high';
     if (project.cover_width && project.cover_height) {
       img.width = project.cover_width;
       img.height = project.cover_height;
+    }
+    if (index === 0) img.fetchPriority = 'high';
+    if (project.cover_img && project.cover_img !== img.src) {
+      img.addEventListener('error', () => { img.src = project.cover_img; }, { once: true });
     }
     if (project.cover_img && project.cover_img !== img.src) {
       img.addEventListener('error', () => { img.src = project.cover_img; }, { once: true });
@@ -113,6 +116,7 @@ async function renderProjectDetail() {
 
   const modulesContainer = document.getElementById('project-modules');
   if (modulesContainer) {
+    await customElements.whenDefined('ui-dialog-trigger');
     let firstImage = true;
     const nodes = (project.modules || []).map(module => {
       if (module.type === 'text') {
@@ -124,6 +128,13 @@ async function renderProjectDetail() {
         return wrapper;
       }
       if (module.type !== 'image') return null;
+
+      const trigger = document.createElement('ui-dialog-trigger');
+      trigger.setAttribute('for', 'lightbox-modal');
+      trigger.payload = {
+        src: module.local_src || module.src,
+        alt: module.alt || project.title,
+      };
 
       const wrapper = document.createElement('button');
       wrapper.className = 'module-img-container';
@@ -140,11 +151,15 @@ async function renderProjectDetail() {
         img.height = module.height;
       }
       if (module.src && module.src !== img.src) {
-        img.addEventListener('error', () => { img.src = module.src; }, { once: true });
+        img.addEventListener('error', () => {
+          img.src = module.src;
+          trigger.payload = { src: module.src, alt: img.alt };
+        }, { once: true });
       }
       wrapper.append(img);
+      trigger.append(wrapper);
       firstImage = false;
-      return wrapper;
+      return trigger;
     }).filter(Boolean);
     modulesContainer.replaceChildren(...nodes);
   }
@@ -164,44 +179,3 @@ async function renderProjectDetail() {
     nav.replaceChildren(previousContainer, backContainer, nextContainer);
   }
 }
-
-function openLightbox(src, alt = 'Ampliação do projeto') {
-  const dialog = document.getElementById('lightbox-modal');
-  const image = document.getElementById('lightbox-img');
-  if (!(dialog instanceof HTMLDialogElement) || !image) return;
-  image.src = src;
-  image.alt = alt;
-  dialog.showModal();
-}
-
-function closeLightbox() {
-  const dialog = document.getElementById('lightbox-modal');
-  if (dialog instanceof HTMLDialogElement && dialog.open) dialog.close();
-}
-
-const lightbox = document.getElementById('lightbox-modal');
-if (lightbox instanceof HTMLDialogElement && !('closedBy' in HTMLDialogElement.prototype)) {
-  lightbox.addEventListener('click', event => {
-    if (event.target !== lightbox) return;
-    const rect = lightbox.getBoundingClientRect();
-    const inside = event.clientX >= rect.left && event.clientX <= rect.right
-      && event.clientY >= rect.top && event.clientY <= rect.bottom;
-    if (!inside) lightbox.close();
-  });
-}
-
-function toggleMobileMenu() {
-  const nav = document.querySelector('.site-nav');
-  const button = document.querySelector('.nav-toggle');
-  if (!nav || !button) return;
-  const expanded = nav.classList.toggle('open');
-  button.setAttribute('aria-expanded', String(expanded));
-}
-
-document.addEventListener('click', event => {
-  if (event.target.closest('.nav-toggle')) toggleMobileMenu();
-  if (event.target.closest('.lightbox-close')) closeLightbox();
-  const imageButton = event.target.closest('.module-img-container');
-  const image = imageButton?.querySelector('img');
-  if (image) openLightbox(image.currentSrc || image.src, image.alt);
-});

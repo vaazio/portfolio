@@ -6,6 +6,8 @@
   <title>Portfólio 3D - Vinicius Domingues</title>
   <meta name="description" content="Projetos de Portfólio 3D - Vinicius Domingues." />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://ui-sdk.dev/web@0.css" />
+  <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
 </head>
 <body>
 
@@ -16,10 +18,10 @@
       <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
     </div>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="nav-toggle-label">Menu</span></button>
     <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
-      <a href="index.html" class="nav-link active">Portfólio 3D</a>
+      <a href="index.html" class="nav-link active" aria-current="page">Portfólio 3D</a>
       <a href="detalhamento.html" class="nav-link">Portfólio Detalhamento</a>
+      <a href="ia.html" class="nav-link">IA</a>
       <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>
       <a href="https://www.linkedin.com/in/vinicius-domingues-596ab3199/" target="_blank" rel="noopener" class="nav-link nav-social">LinkedIn</a>
       <a href="contact.html" class="nav-link">Contato</a>
@@ -28,11 +30,50 @@
 
   <!-- Main Content -->
   <main class="main-content">
-    <h1 class="visually-hidden">Portfólio 3D</h1>
-    <div class="projects-grid" id="projects-grid">
-      <a href="copy-of-retc.html" class="project-card" data-slug="copy-of-retc">
+    <section class="portfolio-intro" aria-labelledby="page-heading">
+      <p class="eyebrow">VINI DOMINGUES · ESTÚDIO INDEPENDENTE</p>
+      <h1 id="page-heading">Portfólio 3D</h1>
+      <p class="intro-copy">Imagens para imaginar espaços antes que eles existam.</p>
+      <a class="intro-link" href="contact.html">Vamos conversar <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <a class="feature-project" href="copy-of-retc.html" aria-label="Ver projeto Empreendimento.002">
+      <img src="assets/images/copy-of-retc/cover.jpg" alt="" loading="eager" decoding="async" fetchpriority="high" width="4500" height="3518" />
+      <span class="feature-scrim" aria-hidden="true"></span>
+      <span class="feature-caption"><span class="eyebrow">Projeto em destaque · 2024</span><span class="feature-title">Empreendimento.002</span><span class="feature-action">Explorar projeto <span aria-hidden="true">↗</span></span></span>
+    </a>
+
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Portfólio selecionado</p>
+          <h2 id="gallery-heading">Projetos</h2>
+        </div>
+        <p class="project-count">25 projetos</p>
+      </div>
+      <ui-tabs class="portfolio-tabs" default-value="selected">
+        <ui-tabs-list aria-label="Visualização dos projetos">
+      <ui-tabs-tab value="selected"><button type="button">Seleção</button></ui-tabs-tab>
+          <ui-tabs-tab value="all"><button type="button">Arquivo completo</button></ui-tabs-tab>
+        </ui-tabs-list>
+        <ui-tabs-panel value="selected">
+          <div class="projects-grid projects-grid-featured"><a href="copy-of-retc.html" class="project-card" data-slug="copy-of-retc">
+            <div class="project-thumb-wrap"><img src="assets/images/copy-of-retc/cover.jpg" alt="Empreendimento.002" class="project-thumb" loading="eager" decoding="async" fetchpriority="high" width="4500" height="3518" /></div>
+            <div class="project-info"><span class="project-name">Empreendimento.002</span><span class="project-year">2024</span></div>
+          </a>
+<a href="copia-de-piscina-e-pergolado.html" class="project-card" data-slug="copia-de-piscina-e-pergolado">
+            <div class="project-thumb-wrap"><img src="assets/images/copia-de-piscina-e-pergolado/cover.jpg" alt="ReTC" class="project-thumb" loading="lazy" decoding="async" width="2946" height="2304" /></div>
+            <div class="project-info"><span class="project-name">ReTC</span><span class="project-year">2024</span></div>
+          </a>
+<a href="empreendimento001.html" class="project-card" data-slug="empreendimento001">
+            <div class="project-thumb-wrap"><img src="assets/images/empreendimento001/cover.png" alt="Empreendimento.001" class="project-thumb" loading="lazy" decoding="async" width="1380" height="1080" /></div>
+            <div class="project-info"><span class="project-name">Empreendimento.001</span><span class="project-year">2023</span></div>
+          </a></div>
+        </ui-tabs-panel>
+        <ui-tabs-panel value="all" hidden>
+          <div class="projects-grid">      <a href="copy-of-retc.html" class="project-card" data-slug="copy-of-retc">
         <div class="project-thumb-wrap">
-          <img src="assets/images/copy-of-retc/cover.jpg" alt="Empreendimento.002" class="project-thumb" loading="eager"  width="4500" height="3518"  fetchpriority="high" />
+          <img src="assets/images/copy-of-retc/cover.jpg" alt="Empreendimento.002" class="project-thumb" loading="eager" decoding="async" fetchpriority="high" width="4500" height="3518" />
         </div>
         <div class="project-info">
           <span class="project-name">Empreendimento.002</span>
@@ -41,7 +82,7 @@
       </a>
       <a href="copia-de-piscina-e-pergolado.html" class="project-card" data-slug="copia-de-piscina-e-pergolado">
         <div class="project-thumb-wrap">
-          <img src="assets/images/copia-de-piscina-e-pergolado/cover.jpg" alt="ReTC" class="project-thumb" loading="lazy"  width="2946" height="2304" />
+          <img src="assets/images/copia-de-piscina-e-pergolado/cover.jpg" alt="ReTC" class="project-thumb" loading="lazy" decoding="async" width="2946" height="2304" />
         </div>
         <div class="project-info">
           <span class="project-name">ReTC</span>
@@ -50,7 +91,7 @@
       </a>
       <a href="empreendimento001.html" class="project-card" data-slug="empreendimento001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/empreendimento001/cover.png" alt="Empreendimento.001" class="project-thumb" loading="lazy"  width="1380" height="1080" />
+          <img src="assets/images/empreendimento001/cover.png" alt="Empreendimento.001" class="project-thumb" loading="lazy" decoding="async" width="1380" height="1080" />
         </div>
         <div class="project-info">
           <span class="project-name">Empreendimento.001</span>
@@ -59,7 +100,7 @@
       </a>
       <a href="kidsroom002.html" class="project-card" data-slug="kidsroom002">
         <div class="project-thumb-wrap">
-          <img src="assets/images/kidsroom002/cover.jpg" alt="Kids.Room.002" class="project-thumb" loading="lazy"  width="4096" height="3203" />
+          <img src="assets/images/kidsroom002/cover.jpg" alt="Kids.Room.002" class="project-thumb" loading="lazy" decoding="async" width="4096" height="3203" />
         </div>
         <div class="project-info">
           <span class="project-name">Kids.Room.002</span>
@@ -68,7 +109,7 @@
       </a>
       <a href="ream.html" class="project-card" data-slug="ream">
         <div class="project-thumb-wrap">
-          <img src="assets/images/ream/cover.jpg" alt="ReAM" class="project-thumb" loading="lazy"  width="1380" height="1080" />
+          <img src="assets/images/ream/cover.jpg" alt="ReAM" class="project-thumb" loading="lazy" decoding="async" width="1380" height="1080" />
         </div>
         <div class="project-info">
           <span class="project-name">ReAM</span>
@@ -77,7 +118,7 @@
       </a>
       <a href="relb.html" class="project-card" data-slug="relb">
         <div class="project-thumb-wrap">
-          <img src="assets/images/relb/cover.png" alt="ReLB" class="project-thumb" loading="lazy"  width="1380" height="1080" />
+          <img src="assets/images/relb/cover.png" alt="ReLB" class="project-thumb" loading="lazy" decoding="async" width="1380" height="1080" />
         </div>
         <div class="project-info">
           <span class="project-name">ReLB</span>
@@ -86,7 +127,7 @@
       </a>
       <a href="regm.html" class="project-card" data-slug="regm">
         <div class="project-thumb-wrap">
-          <img src="assets/images/regm/cover.png" alt="ReGM" class="project-thumb" loading="lazy"  width="1080" height="844" />
+          <img src="assets/images/regm/cover.png" alt="ReGM" class="project-thumb" loading="lazy" decoding="async" width="1080" height="844" />
         </div>
         <div class="project-info">
           <span class="project-name">ReGM</span>
@@ -95,7 +136,7 @@
       </a>
       <a href="reft.html" class="project-card" data-slug="reft">
         <div class="project-thumb-wrap">
-          <img src="assets/images/reft/cover.png" alt="ReFT" class="project-thumb" loading="lazy"  width="1380" height="1080" />
+          <img src="assets/images/reft/cover.png" alt="ReFT" class="project-thumb" loading="lazy" decoding="async" width="1380" height="1080" />
         </div>
         <div class="project-info">
           <span class="project-name">ReFT</span>
@@ -104,7 +145,7 @@
       </a>
       <a href="coffeeshop001.html" class="project-card" data-slug="coffeeshop001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/coffeeshop001/cover.png" alt="Coffee.Shop.001" class="project-thumb" loading="lazy"  width="2160" height="1689" />
+          <img src="assets/images/coffeeshop001/cover.png" alt="Coffee.Shop.001" class="project-thumb" loading="lazy" decoding="async" width="2160" height="1689" />
         </div>
         <div class="project-info">
           <span class="project-name">Coffee.Shop.001</span>
@@ -113,7 +154,7 @@
       </a>
       <a href="bedroom003.html" class="project-card" data-slug="bedroom003">
         <div class="project-thumb-wrap">
-          <img src="assets/images/bedroom003/cover.png" alt="Bedroom.003" class="project-thumb" loading="lazy"  width="1536" height="1201" />
+          <img src="assets/images/bedroom003/cover.png" alt="Bedroom.003" class="project-thumb" loading="lazy" decoding="async" width="1536" height="1201" />
         </div>
         <div class="project-info">
           <span class="project-name">Bedroom.003</span>
@@ -122,7 +163,7 @@
       </a>
       <a href="donatelabench.html" class="project-card" data-slug="donatelabench">
         <div class="project-thumb-wrap">
-          <img src="assets/images/donatelabench/cover.png" alt="Donatela.bench" class="project-thumb" loading="lazy"  width="1920" height="1501" />
+          <img src="assets/images/donatelabench/cover.png" alt="Donatela.bench" class="project-thumb" loading="lazy" decoding="async" width="1920" height="1501" />
         </div>
         <div class="project-info">
           <span class="project-name">Donatela.bench</span>
@@ -131,7 +172,7 @@
       </a>
       <a href="bathroom003.html" class="project-card" data-slug="bathroom003">
         <div class="project-thumb-wrap">
-          <img src="assets/images/bathroom003/cover.png" alt="Bathroom.003" class="project-thumb" loading="lazy"  width="1466" height="1146" />
+          <img src="assets/images/bathroom003/cover.png" alt="Bathroom.003" class="project-thumb" loading="lazy" decoding="async" width="1466" height="1146" />
         </div>
         <div class="project-info">
           <span class="project-name">Bathroom.003</span>
@@ -140,7 +181,7 @@
       </a>
       <a href="hall002.html" class="project-card" data-slug="hall002">
         <div class="project-thumb-wrap">
-          <img src="assets/images/hall002/cover.png" alt="Hall.002" class="project-thumb" loading="lazy"  width="1068" height="835" />
+          <img src="assets/images/hall002/cover.png" alt="Hall.002" class="project-thumb" loading="lazy" decoding="async" width="1068" height="835" />
         </div>
         <div class="project-info">
           <span class="project-name">Hall.002</span>
@@ -149,7 +190,7 @@
       </a>
       <a href="gym001.html" class="project-card" data-slug="gym001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/gym001/cover.png" alt="Gym.001" class="project-thumb" loading="lazy"  width="2071" height="1620" />
+          <img src="assets/images/gym001/cover.png" alt="Gym.001" class="project-thumb" loading="lazy" decoding="async" width="2071" height="1620" />
         </div>
         <div class="project-info">
           <span class="project-name">Gym.001</span>
@@ -158,7 +199,7 @@
       </a>
       <a href="hall001.html" class="project-card" data-slug="hall001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/hall001/cover.png" alt="Hall.001" class="project-thumb" loading="lazy"  width="1620" height="1267" />
+          <img src="assets/images/hall001/cover.png" alt="Hall.001" class="project-thumb" loading="lazy" decoding="async" width="1620" height="1267" />
         </div>
         <div class="project-info">
           <span class="project-name">Hall.001</span>
@@ -167,7 +208,7 @@
       </a>
       <a href="bathroom002.html" class="project-card" data-slug="bathroom002">
         <div class="project-thumb-wrap">
-          <img src="assets/images/bathroom002/cover.png" alt="Bathroom.002" class="project-thumb" loading="lazy"  width="3240" height="2534" />
+          <img src="assets/images/bathroom002/cover.png" alt="Bathroom.002" class="project-thumb" loading="lazy" decoding="async" width="3240" height="2534" />
         </div>
         <div class="project-info">
           <span class="project-name">Bathroom.002</span>
@@ -176,7 +217,7 @@
       </a>
       <a href="bathroom001.html" class="project-card" data-slug="bathroom001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/bathroom001/cover.png" alt="Bathroom.001" class="project-thumb" loading="lazy"  width="1620" height="1267" />
+          <img src="assets/images/bathroom001/cover.png" alt="Bathroom.001" class="project-thumb" loading="lazy" decoding="async" width="1620" height="1267" />
         </div>
         <div class="project-info">
           <span class="project-name">Bathroom.001</span>
@@ -185,7 +226,7 @@
       </a>
       <a href="house001.html" class="project-card" data-slug="house001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/house001/cover.png" alt="House.001" class="project-thumb" loading="lazy"  width="1725" height="1350" />
+          <img src="assets/images/house001/cover.png" alt="House.001" class="project-thumb" loading="lazy" decoding="async" width="1725" height="1350" />
         </div>
         <div class="project-info">
           <span class="project-name">House.001</span>
@@ -194,7 +235,7 @@
       </a>
       <a href="livingdetail001.html" class="project-card" data-slug="livingdetail001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/livingdetail001/cover.png" alt="Living.Detail.001" class="project-thumb" loading="lazy"  width="1620" height="1267" />
+          <img src="assets/images/livingdetail001/cover.png" alt="Living.Detail.001" class="project-thumb" loading="lazy" decoding="async" width="1620" height="1267" />
         </div>
         <div class="project-info">
           <span class="project-name">Living.Detail.001</span>
@@ -203,16 +244,16 @@
       </a>
       <a href="stool001.html" class="project-card" data-slug="stool001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/stool001/cover.png" alt="Stool.001" class="project-thumb" loading="lazy"  width="1080" height="844" />
+          <img src="assets/images/stool001/cover.png" alt="Banquinho" class="project-thumb" loading="lazy" decoding="async" width="1080" height="844" />
         </div>
         <div class="project-info">
-          <span class="project-name">Stool.001</span>
+          <span class="project-name">Banquinho</span>
           <span class="project-year">2020</span>
         </div>
       </a>
       <a href="living001.html" class="project-card" data-slug="living001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/living001/cover.png" alt="Living.001" class="project-thumb" loading="lazy"  width="1400" height="1095" />
+          <img src="assets/images/living001/cover.png" alt="Living.001" class="project-thumb" loading="lazy" decoding="async" width="1400" height="1095" />
         </div>
         <div class="project-info">
           <span class="project-name">Living.001</span>
@@ -221,7 +262,7 @@
       </a>
       <a href="bedroom001.html" class="project-card" data-slug="bedroom001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/bedroom001/cover.png" alt="Bedroom.001" class="project-thumb" loading="lazy"  width="1500" height="1173" />
+          <img src="assets/images/bedroom001/cover.png" alt="Bedroom.001" class="project-thumb" loading="lazy" decoding="async" width="1500" height="1173" />
         </div>
         <div class="project-info">
           <span class="project-name">Bedroom.001</span>
@@ -230,7 +271,7 @@
       </a>
       <a href="boomerangchair001.html" class="project-card" data-slug="boomerangchair001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/boomerangchair001/cover.png" alt="Boomerang.Chair.001" class="project-thumb" loading="lazy"  width="3000" height="2346" />
+          <img src="assets/images/boomerangchair001/cover.png" alt="Boomerang.Chair.001" class="project-thumb" loading="lazy" decoding="async" width="3000" height="2346" />
         </div>
         <div class="project-info">
           <span class="project-name">Boomerang.Chair.001</span>
@@ -239,7 +280,7 @@
       </a>
       <a href="homeoffice001.html" class="project-card" data-slug="homeoffice001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/homeoffice001/cover.png" alt="Home.Office.001" class="project-thumb" loading="lazy"  width="1500" height="1173" />
+          <img src="assets/images/homeoffice001/cover.png" alt="Home.Office.001" class="project-thumb" loading="lazy" decoding="async" width="1500" height="1173" />
         </div>
         <div class="project-info">
           <span class="project-name">Home.Office.001</span>
@@ -248,14 +289,16 @@
       </a>
       <a href="kitchen001.html" class="project-card" data-slug="kitchen001">
         <div class="project-thumb-wrap">
-          <img src="assets/images/kitchen001/cover.jpg" alt="Kitchen.001" class="project-thumb" loading="lazy"  width="917" height="718" />
+          <img src="assets/images/kitchen001/cover.jpg" alt="Kitchen.001" class="project-thumb" loading="lazy" decoding="async" width="917" height="718" />
         </div>
         <div class="project-info">
           <span class="project-name">Kitchen.001</span>
           <span class="project-year">2020</span>
         </div>
-      </a>
-    </div>
+      </a></div>
+        </ui-tabs-panel>
+      </ui-tabs>
+    </section>
   </main>
 
   <!-- Site Footer -->
@@ -267,5 +310,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/ui-sdk.js"></script>
 </body>
 </html>

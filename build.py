@@ -16,9 +16,6 @@ HEADER_TEMPLATE = """  <!-- Site Header -->
       <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
     </div>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-      <span class="nav-toggle-label">Menu</span>
-    </button>
     <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
 {nav_links}
     </nav>
@@ -77,6 +74,8 @@ GRID_PAGE_TEMPLATE = """<!DOCTYPE html>
   <title>{page_title} - Vinicius Domingues</title>
   <meta name="description" content="Projetos de {category_name} - Vinicius Domingues." />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://ui-sdk.dev/web@0.css" />
+  <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
 </head>
 <body>
 
@@ -84,15 +83,42 @@ GRID_PAGE_TEMPLATE = """<!DOCTYPE html>
 
   <!-- Main Content -->
   <main class="main-content">
-    <h1 class="visually-hidden">{page_title}</h1>
-    <div class="projects-grid" id="projects-grid">
-{cards_html}
-    </div>
+    <section class="portfolio-intro" aria-labelledby="page-heading">
+      <p class="eyebrow">{page_kicker}</p>
+      <h1 id="page-heading">{page_title}</h1>
+      <p class="intro-copy">{page_intro}</p>
+      <a class="intro-link" href="contact.html">Vamos conversar <span aria-hidden="true">↗</span></a>
+    </section>
+
+    {hero_html}
+
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Portfólio selecionado</p>
+          <h2 id="gallery-heading">Projetos</h2>
+        </div>
+        <p class="project-count">{project_count} projetos</p>
+      </div>
+      <ui-tabs class="portfolio-tabs" default-value="selected">
+        <ui-tabs-list aria-label="Visualização dos projetos">
+      <ui-tabs-tab value="selected"><button type="button">Seleção</button></ui-tabs-tab>
+          <ui-tabs-tab value="all"><button type="button">Arquivo completo</button></ui-tabs-tab>
+        </ui-tabs-list>
+        <ui-tabs-panel value="selected">
+          <div class="projects-grid projects-grid-featured">{featured_cards}</div>
+        </ui-tabs-panel>
+        <ui-tabs-panel value="all" hidden>
+          <div class="projects-grid">{cards_html}</div>
+        </ui-tabs-panel>
+      </ui-tabs>
+    </section>
   </main>
 
 {footer}
 
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/ui-sdk.js"></script>
 </body>
 </html>
 """
@@ -105,6 +131,8 @@ PROJECT_PAGE_TEMPLATE = """<!DOCTYPE html>
   <title>{title} - Vinicius Domingues</title>
   <meta name="description" content="{meta_desc}" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://ui-sdk.dev/web@0.css" />
+  <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
 </head>
 <body>
 
@@ -134,15 +162,21 @@ PROJECT_PAGE_TEMPLATE = """<!DOCTYPE html>
     </nav>
   </main>
 
-  <!-- Lightbox Modal -->
-  <dialog class="lightbox-modal" id="lightbox-modal" closedby="any" aria-label="Visualização ampliada">
-    <button class="lightbox-close" type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-  </dialog>
+  <ui-dialog id="lightbox-modal">
+    <ui-dialog-backdrop class="lightbox-backdrop" hidden></ui-dialog-backdrop>
+    <ui-dialog-content class="lightbox-modal" hidden>
+      <ui-dialog-title class="visually-hidden">Visualização ampliada</ui-dialog-title>
+      <ui-dialog-close class="lightbox-close">
+        <button type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
+      </ui-dialog-close>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+    </ui-dialog-content>
+  </ui-dialog>
 
 {footer}
 
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/ui-sdk.js"></script>
 </body>
 </html>
 """
@@ -157,7 +191,7 @@ def build():
     # 1. Carregar Categorias
     categories = []
     if os.path.exists(cat_dir):
-        for f in glob.glob(os.path.join(cat_dir, "*.json")):
+        for f in sorted(glob.glob(os.path.join(cat_dir, "*.json"))):
             with open(f, "r", encoding="utf-8") as fp:
                 try:
                     c = json.load(fp)
@@ -184,7 +218,7 @@ def build():
     # 2. Carregar Projetos
     projects = []
     if os.path.exists(proj_dir):
-        for f in glob.glob(os.path.join(proj_dir, "*.json")):
+        for f in sorted(glob.glob(os.path.join(proj_dir, "*.json"))):
             with open(f, "r", encoding="utf-8") as fp:
                 try:
                     data = json.load(fp)
@@ -237,12 +271,12 @@ def build():
             c_name = c["name"]
             url = "index.html" if c_slug == "work" else f"{c_slug}.html"
             is_active = " active" if active_slug == c_slug else ""
-            links.append(f'      <a href="{html.escape(url, quote=True)}" class="nav-link{is_active}">{html.escape(c_name)}</a>')
+            links.append(f'      <a href="{html.escape(url, quote=True)}" class="nav-link{is_active}" aria-current="page">{html.escape(c_name)}</a>' if is_active else f'      <a href="{html.escape(url, quote=True)}" class="nav-link">{html.escape(c_name)}</a>')
         
         links.append('      <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>')
         links.append('      <a href="https://www.linkedin.com/in/vinicius-domingues-596ab3199/" target="_blank" rel="noopener" class="nav-link nav-social">LinkedIn</a>')
         contact_active = " active" if active_slug == "contact" else ""
-        links.append(f'      <a href="contact.html" class="nav-link{contact_active}">Contato</a>')
+        links.append(f'      <a href="contact.html" class="nav-link active" aria-current="page">Contato</a>' if contact_active else '      <a href="contact.html" class="nav-link">Contato</a>')
         return "\n".join(links)
 
     # 4. Gerar Páginas de Grade de cada Categoria
@@ -269,11 +303,51 @@ def build():
         </div>
       </a>""")
 
+        featured = cat_projects[:3]
+        hero_project = cat_projects[0] if cat_projects else None
+        if hero_project:
+            hero_image = html.escape(hero_project['local_cover'], quote=True)
+            hero_title = html.escape(hero_project['title'])
+            hero_slug = html.escape(hero_project['slug'], quote=True)
+            hero_date = html.escape(str(hero_project.get('date', '')))
+            hero_dims = image_dimensions(hero_project['local_cover'])
+            hero_attrs = f' width="{hero_dims[0]}" height="{hero_dims[1]}"' if hero_dims else ""
+            hero_html = f'''<a class="feature-project" href="{hero_slug}.html" aria-label="Ver projeto {hero_title}">
+      <img src="{hero_image}" alt="" loading="eager" decoding="async" fetchpriority="high"{hero_attrs} />
+      <span class="feature-scrim" aria-hidden="true"></span>
+      <span class="feature-caption"><span class="eyebrow">Projeto em destaque · {hero_date}</span><span class="feature-title">{hero_title}</span><span class="feature-action">Explorar projeto <span aria-hidden="true">↗</span></span></span>
+    </a>'''
+        else:
+            hero_html = ''
+
+        featured_cards = []
+        for p in featured:
+            safe_slug = html.escape(p['slug'], quote=True)
+            safe_cover = html.escape(p['local_cover'], quote=True)
+            safe_title = html.escape(p['title'])
+            safe_date = html.escape(str(p.get('date', '')))
+            dims = image_dimensions(p['local_cover'])
+            attrs = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
+            featured_cards.append(f'''<a href="{safe_slug}.html" class="project-card" data-slug="{safe_slug}">
+            <div class="project-thumb-wrap"><img src="{safe_cover}" alt="{safe_title}" class="project-thumb" loading="{'eager' if p is cat_projects[0] else 'lazy'}" decoding="async"{' fetchpriority="high"' if p is cat_projects[0] else ''}{attrs} /></div>
+            <div class="project-info"><span class="project-name">{safe_title}</span><span class="project-year">{safe_date}</span></div>
+          </a>''')
+
+        category_intro = {
+            "work": "Imagens para imaginar espaços antes que eles existam.",
+            "detalhamento": "Precisão técnica para transformar boas ideias em espaços construídos.",
+            "ia": "Experimentos visuais entre arquitetura, imagem e inteligência artificial."
+        }.get(c_slug, "Uma seleção de projetos de visualização e design espacial.")
         page_html = GRID_PAGE_TEMPLATE.format(
             page_title=html.escape(c_name),
             category_name=html.escape(c_name),
+            page_kicker="VINI DOMINGUES · ESTÚDIO INDEPENDENTE",
+            page_intro=category_intro,
+            hero_html=hero_html,
+            featured_cards="\n".join(featured_cards) or '<p class="empty-state">Ainda não há projetos em destaque.</p>',
+            project_count=len(cat_projects),
             header=HEADER_TEMPLATE.format(nav_links=render_nav(c_slug)),
-            cards_html="\n".join(cards) if cards else '<p style="text-align:center; grid-column: 1/-1; padding: 40px; color:#888;">Nenhum projeto cadastrado nesta categoria ainda.</p>',
+            cards_html="\n".join(cards) if cards else '<p class="empty-state">Nenhum projeto cadastrado nesta categoria ainda.</p>',
             footer=FOOTER_HTML
         )
 
@@ -293,11 +367,8 @@ def build():
         with open(contact_path, "r", encoding="utf-8") as fp:
             c_content = fp.read()
         # Substitui apenas a tag <nav class="site-nav">...</nav>
-        nav_markup = f'<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="nav-toggle-label">Menu</span></button>\n    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">\n{render_nav("contact")}\n    </nav>'
-        if 'class="nav-toggle"' not in c_content:
-            c_content = c_content.replace('<nav class="site-nav">', nav_markup, 1)
-        else:
-            c_content = re.sub(r'<nav class="site-nav"[^>]*>.*?</nav>', f'<nav class="site-nav" id="site-navigation" aria-label="Navegação principal">\n{render_nav("contact")}\n    </nav>', c_content, flags=re.DOTALL)
+        c_content = re.sub(r'<nav class="site-nav"[^>]*>.*?</nav>', f'<nav class="site-nav" id="site-navigation" aria-label="Navegação principal">\n{render_nav("contact")}\n    </nav>', c_content, flags=re.DOTALL)
+        c_content = re.sub(r'\s*<button class="nav-toggle"[^>]*>.*?</button>', '', c_content, flags=re.DOTALL)
         with open(contact_path, "w", encoding="utf-8") as fp:
             fp.write(c_content)
 

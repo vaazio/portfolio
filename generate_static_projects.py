@@ -9,6 +9,8 @@ TEMPLATE = """<!DOCTYPE html>
   <title>{title} - Vinicius Domingues</title>
   <meta name="description" content="{meta_desc}" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://ui-sdk.dev/web@0.css" />
+  <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
 </head>
 <body>
 
@@ -52,11 +54,16 @@ TEMPLATE = """<!DOCTYPE html>
     </nav>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
-    <button class="lightbox-close" aria-label="Fechar">&times;</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="Ampliação" onclick="event.stopPropagation()" />
-  </div>
+  <ui-dialog id="lightbox-modal">
+    <ui-dialog-backdrop class="lightbox-backdrop" hidden></ui-dialog-backdrop>
+    <ui-dialog-content class="lightbox-modal" hidden>
+      <ui-dialog-title class="visually-hidden">Visualização ampliada</ui-dialog-title>
+      <ui-dialog-close class="lightbox-close">
+        <button type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
+      </ui-dialog-close>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+    </ui-dialog-content>
+  </ui-dialog>
 
   <!-- Site Footer -->
   <footer class="site-footer">
@@ -67,6 +74,7 @@ TEMPLATE = """<!DOCTYPE html>
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/ui-sdk.js"></script>
 </body>
 </html>
 """
@@ -113,9 +121,9 @@ def generate_static_pages(base_dir=None, projects=None):
             elif m.get("type") == "image":
                 img_src = m.get("local_src") or m.get("src", "")
                 modules_parts.append(f"""
-                  <div class="module-img-container" onclick="openLightbox('{img_src}')">
+                  <button class="module-img-container" type="button">
                     <img src="{img_src}" alt="{title}" class="module-img" loading="lazy" />
-                  </div>
+                  </button>
                 """)
 
         meta_desc = (" ".join(meta_desc_parts)[:150] or f"Projeto {title} - {category_label} de Vinicius Domingues.").replace('"', '&quot;')
