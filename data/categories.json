@@ -2,7 +2,8 @@
   {
     "name": "Portfólio 3D",
     "slug": "work",
-    "order": 1
+    "order": 1,
+    "featured_project": "regm-ia"
   },
   {
     "name": "Portfólio Detalhamento",
@@ -12,6 +13,7 @@
   {
     "name": "IA",
     "slug": "ia",
-    "order": 3
+    "order": 3,
+    "featured_project": "regm-ia"
   }
 ]

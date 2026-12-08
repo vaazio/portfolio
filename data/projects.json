@@ -1,5 +1,80 @@
 [
   {
+    "slug": "regm-ia",
+    "title": "Casa ReGM — Arquitetura e IA",
+    "date": "2026",
+    "category": "ia",
+    "order": 0,
+    "local_cover": "assets/images/regm-ia/regm__capa.jpg",
+    "cover_img": "assets/images/regm-ia/regm__capa.jpg",
+    "cover_width": 1419,
+    "cover_height": 1109,
+    "modules": [
+      {
+        "type": "text",
+        "content": "Casa ReGM explora uma residência tropical por meio de imagens arquitetônicas, variações de iluminação e estudos de câmera. O processo reúne estudos em Blender e experimentação generativa com IA, investigando atmosferas e possibilidades de apresentação do espaço. As cenas de casamento ampliam esse estudo como uma aplicação narrativa complementar."
+      },
+      {
+        "type": "image",
+        "local_src": "assets/images/regm-ia/regm__capa.jpg",
+        "src": "assets/images/regm-ia/regm__capa.jpg",
+        "width": 1419,
+        "height": 1109
+      },
+      {
+        "type": "image",
+        "local_src": "assets/images/regm-ia/regm__imagem-01.jpg",
+        "src": "assets/images/regm-ia/regm__imagem-01.jpg",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "type": "image",
+        "local_src": "assets/images/regm-ia/regm__imagem-04.jpg",
+        "src": "assets/images/regm-ia/regm__imagem-04.jpg",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "type": "image",
+        "local_src": "assets/images/regm-ia/regm__imagem-10.jpg",
+        "src": "assets/images/regm-ia/regm__imagem-10.jpg",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "type": "image",
+        "local_src": "assets/images/regm-ia/regm__imagem-10-4000k.jpg",
+        "src": "assets/images/regm-ia/regm__imagem-10-4000k.jpg",
+        "width": 1672,
+        "height": 941
+      },
+      {
+        "type": "image",
+        "local_src": "assets/images/regm-ia/regm__imagem-12-4000k.jpg",
+        "src": "assets/images/regm-ia/regm__imagem-12-4000k.jpg",
+        "width": 941,
+        "height": 1672
+      },
+      {
+        "type": "text",
+        "content": "Exploração audiovisual da Casa ReGM."
+      },
+      {
+        "type": "video",
+        "video": "assets/images/regm-ia/arquitetura.mp4"
+      },
+      {
+        "type": "text",
+        "content": "Casamento na Casa ReGM — experimento narrativo com IA, gerado com MAGI-2 a partir de referências visuais."
+      },
+      {
+        "type": "video",
+        "video": "assets/images/regm-ia/casamento.mp4"
+      }
+    ]
+  },
+  {
     "slug": "copy-of-retc",
     "title": "Empreendimento.002",
     "date": "2024",

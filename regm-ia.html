@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa ReGM — Arquitetura e IA - Vinicius Domingues</title>
+  <meta name="description" content="Casa ReGM explora uma residência tropical por meio de imagens arquitetônicas, variações de iluminação e estudos de câmera. O processo reúne estudos em" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://ui-sdk.dev/web@0.css" />
+  <script type="module" src="https://ui-sdk.dev/web@0.js"></script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="logo-area">
+      <a href="index.html" class="site-title">Vinicius Domingues</a>
+      <span class="site-subtitle">Visualização Arquitetônica & Detalhamento</span>
+    </div>
+
+    <nav class="site-nav" id="site-navigation" aria-label="Navegação principal">
+      <a href="index.html" class="nav-link">Portfólio 3D</a>
+      <a href="detalhamento.html" class="nav-link">Portfólio Detalhamento</a>
+      <a href="ia.html" class="nav-link active" aria-current="page">IA</a>
+      <a href="https://www.instagram.com/vini.domingue.s" target="_blank" rel="noopener" class="nav-link nav-social">Instagram</a>
+      <a href="https://www.linkedin.com/in/vinicius-domingues-596ab3199/" target="_blank" rel="noopener" class="nav-link nav-social">LinkedIn</a>
+      <a href="contact.html" class="nav-link">Contato</a>
+    </nav>
+  </header>
+
+  <!-- Project Container -->
+  <main class="main-content" id="project-content">
+    <div class="project-header">
+      <h1 class="project-detail-title">Casa ReGM — Arquitetura e IA</h1>
+      <div class="project-detail-meta">2026 • IA</div>
+    </div>
+
+    <div class="project-modules" id="project-modules">
+      <div class="module-text-container">
+        <p>Casa ReGM explora uma residência tropical por meio de imagens arquitetônicas, variações de iluminação e estudos de câmera. O processo reúne estudos em Blender e experimentação generativa com IA, investigando atmosferas e possibilidades de apresentação do espaço. As cenas de casamento ampliam esse estudo como uma aplicação narrativa complementar.</p>
+      </div>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/regm-ia/regm__capa.jpg" alt="Casa ReGM — Arquitetura e IA" class="module-img" loading="eager" decoding="async" fetchpriority="high" width="1419" height="1109" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/regm-ia/regm__imagem-01.jpg" alt="Casa ReGM — Arquitetura e IA" class="module-img" loading="lazy" decoding="async" width="1672" height="941" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/regm-ia/regm__imagem-04.jpg" alt="Casa ReGM — Arquitetura e IA" class="module-img" loading="lazy" decoding="async" width="1672" height="941" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/regm-ia/regm__imagem-10.jpg" alt="Casa ReGM — Arquitetura e IA" class="module-img" loading="lazy" decoding="async" width="1672" height="941" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/regm-ia/regm__imagem-10-4000k.jpg" alt="Casa ReGM — Arquitetura e IA" class="module-img" loading="lazy" decoding="async" width="1672" height="941" />
+      </button>
+      <button class="module-img-container" type="button">
+        <img src="assets/images/regm-ia/regm__imagem-12-4000k.jpg" alt="Casa ReGM — Arquitetura e IA" class="module-img" loading="lazy" decoding="async" width="941" height="1672" />
+      </button>
+      <div class="module-text-container">
+        <p>Exploração audiovisual da Casa ReGM.</p>
+      </div>
+<div class="module-video-container"><video controls playsinline preload="metadata" aria-label="Vídeo do projeto"><source src="assets/images/regm-ia/arquitetura.mp4" type="video/mp4">Seu navegador não suporta vídeo. <a href="assets/images/regm-ia/arquitetura.mp4">Baixar vídeo</a></video></div>
+      <div class="module-text-container">
+        <p>Casamento na Casa ReGM — experimento narrativo com IA, gerado com MAGI-2 a partir de referências visuais.</p>
+      </div>
+<div class="module-video-container"><video controls playsinline preload="metadata" aria-label="Vídeo do projeto"><source src="assets/images/regm-ia/casamento.mp4" type="video/mp4">Seu navegador não suporta vídeo. <a href="assets/images/regm-ia/casamento.mp4">Baixar vídeo</a></video></div>
+    </div>
+
+    <nav class="project-navigation" id="project-nav" aria-label="Navegação entre projetos">
+      <div>
+        
+      </div>
+      <div>
+        <a href="ia.html" class="back-link">Voltar para IA</a>
+      </div>
+      <div>
+        <a href="copy-of-retc.html">Empreendimento.002 →</a>
+      </div>
+    </nav>
+  </main>
+
+  <ui-dialog id="lightbox-modal">
+    <ui-dialog-backdrop class="lightbox-backdrop" hidden></ui-dialog-backdrop>
+    <ui-dialog-content class="lightbox-modal" hidden>
+      <ui-dialog-title class="visually-hidden">Visualização ampliada</ui-dialog-title>
+      <ui-dialog-close class="lightbox-close">
+        <button type="button" aria-label="Fechar ampliação" autofocus>&times;</button>
+      </ui-dialog-close>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+    </ui-dialog-content>
+  </ui-dialog>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div>&copy; 2026 Vinicius Domingues. Todos os direitos reservados.</div>
+    <div>
+      <a href="admin/" class="admin-link" title="Painel de Edição">Área de Edição</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/ui-sdk.js"></script>
+</body>
+</html>

@@ -245,6 +245,8 @@ def build():
                                 "width": (image_dimensions(img_src) or (None, None))[0],
                                 "height": (image_dimensions(img_src) or (None, None))[1]
                             })
+                        elif m.get("type") == "video":
+                            normalized["modules"].append({"type": "video", "video": m.get("video", "")})
                         elif m.get("type") == "text":
                             normalized["modules"].append({
                                 "type": "text",
@@ -304,7 +306,9 @@ def build():
       </a>""")
 
         featured = cat_projects[:3]
-        hero_project = cat_projects[0] if cat_projects else None
+        hero_project = next((p for p in projects if p["slug"] == c.get("featured_project")), None)
+        if hero_project is None:
+            hero_project = cat_projects[0] if cat_projects else None
         if hero_project:
             hero_image = html.escape(hero_project['local_cover'], quote=True)
             hero_title = html.escape(hero_project['title'])
@@ -400,6 +404,9 @@ def build():
                 modules_parts.append(f"""      <div class="module-text-container">
         <p>{text_content}</p>
       </div>""")
+            elif m.get("type") == "video":
+                video_src = html.escape(m.get("video", ""), quote=True)
+                modules_parts.append(f'<div class="module-video-container"><video controls playsinline preload="metadata" aria-label="Vídeo do projeto"><source src="{video_src}" type="video/mp4">Seu navegador não suporta vídeo. <a href="{video_src}">Baixar vídeo</a></video></div>')
             elif m.get("type") == "image":
                 img_src = m.get("local_src") or m.get("src", "")
                 safe_src = html.escape(img_src, quote=True)

@@ -75,6 +75,12 @@ collections:
             fields:
               - { label: "Tipo", name: "type", widget: "hidden", default: "image" }
               - { label: "Arquivo da Imagem", name: "image", widget: "image" }
+          - label: "Vídeo"
+            name: "video"
+            widget: "object"
+            fields:
+              - { label: "Tipo", name: "type", widget: "hidden", default: "video" }
+              - { label: "Arquivo MP4", name: "video", widget: "file" }
           - label: "Texto / Descrição Técnica"
             name: "text"
             widget: "object"
@@ -98,3 +104,5 @@ collections:
       - { label: "Nome da Categoria", name: "name", widget: "string", hint: "Nome que aparece no menu do site. Ex: Portfólio 3D, Interiores, Fotografia" }
       - { label: "Identificador (Slug na URL)", name: "slug", widget: "string", hint: "Ex: work, detalhamento, interiores (apenas letras minúsculas e traço)" }
       - { label: "Ordem no Menu", name: "order", widget: "number", value_type: "int", default: 1, hint: "Posição no menu de navegação (1 = primeiro, 2 = segundo, etc.)" }
+
+      - { label: "Projeto em destaque", name: "featured_project", widget: "relation", collection: "projects", value_field: "slug", search_fields: ["title"], display_fields: ["title"], required: false }
