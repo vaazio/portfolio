@@ -98,7 +98,7 @@ GRID_PAGE_TEMPLATE = """<!DOCTYPE html>
           <p class="eyebrow">Portfólio selecionado</p>
           <h2 id="gallery-heading">Projetos</h2>
         </div>
-        <p class="project-count">{project_count} projetos</p>
+        <p class="project-count">{project_count_label}</p>
       </div>
       <ui-tabs class="portfolio-tabs" default-value="selected">
         <ui-tabs-list aria-label="Visualização dos projetos">
@@ -349,7 +349,7 @@ def build():
             page_intro=category_intro,
             hero_html=hero_html,
             featured_cards="\n".join(featured_cards) or '<p class="empty-state">Ainda não há projetos em destaque.</p>',
-            project_count=len(cat_projects),
+            project_count_label=f"{len(cat_projects)} {'projeto' if len(cat_projects) == 1 else 'projetos'}",
             header=HEADER_TEMPLATE.format(nav_links=render_nav(c_slug)),
             cards_html="\n".join(cards) if cards else '<p class="empty-state">Nenhum projeto cadastrado nesta categoria ainda.</p>',
             footer=FOOTER_HTML
